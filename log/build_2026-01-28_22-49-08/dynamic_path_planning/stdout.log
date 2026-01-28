@@ -1,0 +1,45 @@
+-- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found rclpy: 7.1.6 (/opt/ros/jazzy/share/rclpy/cmake)
+-- Found std_msgs: 5.3.6 (/opt/ros/jazzy/share/std_msgs/cmake)
+-- Found rosidl_generator_c: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found geometry_msgs: 5.3.6 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+-- Found sensor_msgs: 5.3.6 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+-- Found nav_msgs: 5.3.6 (/opt/ros/jazzy/share/nav_msgs/cmake)
+-- Found xacro: 2.1.1 (/opt/ros/jazzy/share/xacro/cmake)
+-- Configuring done (0.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/yonas-t/robotics_project/build/dynamic_path_planning
+-- Install configuration: ""
+-- Execute custom install script
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/goal_publisher.py
+-- Symlinking: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/odom_to_tf.py
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params.yaml
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/rviz_config.rviz
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/gazebo_plugins.xacro
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/robot.urdf.xacro
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/robot_core.xacro
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/sensors.xacro
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/navigation.launch.py
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/simulation.launch.py
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/worlds/dynamic_obstacles.sdf
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.pgm
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.yaml
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/package_run_dependencies/dynamic_path_planning
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/parent_prefix_path/dynamic_path_planning
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/path.sh
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/path.dsv
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.bash
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.sh
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.zsh
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.dsv
+-- Symlinking: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/package.dsv
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/packages/dynamic_path_planning
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/cmake/dynamic_path_planningConfig.cmake
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/cmake/dynamic_path_planningConfig-version.cmake
+-- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/package.xml

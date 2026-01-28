@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="diff_drive_robot">
+  
+  <!-- Include other xacro files -->
+  <xacro:include filename="$(find dynamic_path_planning)/description/robot_core.xacro"/>
+  <xacro:include filename="$(find dynamic_path_planning)/description/gazebo_plugins.xacro"/>
+  <xacro:include filename="$(find dynamic_path_planning)/description/sensors.xacro"/>
+
+</robot>
