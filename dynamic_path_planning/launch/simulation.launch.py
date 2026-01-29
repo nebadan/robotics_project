@@ -132,14 +132,12 @@ def generate_launch_description():
     )
 
     # Static transform publisher for map -> odom
-    # This transforms from map frame to odom frame.
-    # Since odometry starts at (0,0) but robot spawns at (x_pose, y_pose),
-    # we need to offset the odom frame by the spawn position.
+    # With robot spawning at (0,0), map and odom frames are aligned
     static_tf_map_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='static_tf_map_odom',
-        arguments=[x_pose, y_pose, '0', '0', '0', yaw, 'map', 'odom'],
+        arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
         parameters=[{'use_sim_time': use_sim_time}]
     )
 
