@@ -18,6 +18,9 @@ find_package(xacro REQUIRED)
 install(PROGRAMS
   scripts/goal_publisher.py
   scripts/odom_to_tf.py
+  scripts/metrics_logger.py
+  scripts/run_comparison.py
+  scripts/analyze_metrics.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

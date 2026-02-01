@@ -1,0 +1,29 @@
+\section{Implementation}
+
+\subsection{System Architecture}
+The system is built on ROS 2 Jazzy using the Nav2 navigation stack. The primary components are:
+\begin{itemize}
+    \item \textbf{Navigation Server}: Manages the global planner (NavFn) and local controller.
+    \item \textbf{Controller Server}: Hosts the local planner plugin. We configured both \texttt{nav2\_mppi\_controller::MPPIController} and \texttt{teb\_local\_planner::TebLocalPlannerROS}.
+    \item \textbf{Simulation}: Gazebo Harmonic with a differential drive robot equipped with 2D LiDAR.
+\end{itemize}
+
+\subsection{Improved Simulation World}
+To rigorously test the algorithms, we designed a custom Gazebo world (\texttt{dynamic\_obstacles.sdf}) containing:
+\begin{itemize}
+    \item \textbf{Narrow Passage}: A 4-meter long, 1.5-meter wide corridor to test precision.
+    \item \textbf{Zigzag Corridor}: A section with alternating obstacles requiring multiple sharp turns.
+    \item \textbf{Circular Pillars}: A field of cylindrical obstacles to test smooth trajectory generation.
+    \item \textbf{Dynamic Obstacles}: Four animated pedestrians with different trajectories (linear, crossing, diagonal, and patrolling) to evaluate dynamic collision avoidance.
+\end{itemize}
+
+\subsection{Configuration Details}
+The TEB planner was configured with specific weights derived from the literature:
+\begin{itemize}
+    \item \texttt{weight\_obstacle}: 100.0 (High priority on safety)
+    \item \texttt{weight\_shortest\_path}: 0.1
+    \item \texttt{dt\_ref}: 0.3s (Trajectory resolution)
+    \item \texttt{optimization\_activate}: True
+\end{itemize}
+
+We implemented a launch system that allows seamless switching between algorithms using the \texttt{algorithm} launch argument, and a metrics logging system to capture quantitative data.

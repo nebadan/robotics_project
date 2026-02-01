@@ -1,0 +1,20 @@
+\section{Experiments}
+We designed a set of four experimental scenarios to evaluate the performance of MPPI and TEB algorithms under different conditions. Each scenario was executed multiple times, and metrics were recorded using the custom logging node.
+
+\subsection{Scenarios}
+\begin{enumerate}
+    \item \textbf{Narrow Passage}: The robot must traverse a 4m long corridor with only 0.5m clearance on each side. This tests the planner's precision and ability to handle tight constraints.
+    \item \textbf{Zigzag Course}: A series of obstacles arranged in a zigzag pattern requiring the robot to make sharp turns. This evaluates the efficiency of the planned path and turning behavior.
+    \item \textbf{Dynamic Crossing}: A scenario where the robot's path intersects with a moving pedestrian. This tests the reactive capability and safety of the planner (re-planning speed).
+    \item \textbf{Pillars Weave}: Navigation through a field of cylindrical pillars. This tests trajectory smoothness and optimization in a cluttered static environment.
+\end{enumerate}
+
+\subsection{Metrics}
+The following metrics were collected for comparison:
+\begin{itemize}
+    \item \textbf{Path Length}: Total distance traveled from start to goal.
+    \item \textbf{Execution Time}: Total time taken to reach the goal.
+    \item \textbf{Minimum Obstacle Distance}: The closest the robot came to any obstacle during the run (Safety metric).
+    \item \textbf{Velocity Smoothness}: Standard deviation of velocity changes (Jerk approximation).
+    \item \textbf{Success Rate}: Percentage of trials where the robot reached the goal without collision.
+\end{itemize}

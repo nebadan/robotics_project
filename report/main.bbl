@@ -1,0 +1,14 @@
+\begin{thebibliography}{1}
+
+\bibitem{mppi_nav2}
+S.~Macenski et~al.
+\newblock Nav2 mppi controller.
+\newblock In {\em ROS 2 Documentation}, 2023.
+
+\bibitem{teb_improved}
+J.~Wang, X.~Ma, et~al.
+\newblock An improved timed elastic band (teb) algorithm of autonomous ground
+  vehicle (agv) in complex environment.
+\newblock {\em Sensors}, 21:8312, 2021.
+
+\end{thebibliography}

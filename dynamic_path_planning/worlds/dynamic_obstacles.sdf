@@ -71,186 +71,164 @@
 
     <!-- ====== STATIC OBSTACLES ====== -->
 
-    <!-- Outer Walls -->
-    <!-- North Wall -->
+    <!-- Outer Walls (16x16m box) -->
     <model name="wall_north">
       <static>true</static>
       <pose>0 8 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry>
-            <box><size>16 0.2 1</size></box>
-          </geometry>
+          <geometry><box><size>16 0.2 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry>
-            <box><size>16 0.2 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.6 0.4 0.2 1</ambient>
-            <diffuse>0.8 0.6 0.4 1</diffuse>
-          </material>
+          <geometry><box><size>16 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.8 0.6 0.4 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- South Wall -->
     <model name="wall_south">
       <static>true</static>
       <pose>0 -8 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry>
-            <box><size>16 0.2 1</size></box>
-          </geometry>
+          <geometry><box><size>16 0.2 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry>
-            <box><size>16 0.2 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.6 0.4 0.2 1</ambient>
-            <diffuse>0.8 0.6 0.4 1</diffuse>
-          </material>
+          <geometry><box><size>16 0.2 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.8 0.6 0.4 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- East Wall -->
     <model name="wall_east">
       <static>true</static>
       <pose>8 0 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry>
-            <box><size>0.2 16 1</size></box>
-          </geometry>
+          <geometry><box><size>0.2 16 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry>
-            <box><size>0.2 16 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.6 0.4 0.2 1</ambient>
-            <diffuse>0.8 0.6 0.4 1</diffuse>
-          </material>
+          <geometry><box><size>0.2 16 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.8 0.6 0.4 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- West Wall -->
     <model name="wall_west">
       <static>true</static>
       <pose>-8 0 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry>
-            <box><size>0.2 16 1</size></box>
-          </geometry>
+          <geometry><box><size>0.2 16 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry>
-            <box><size>0.2 16 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.6 0.4 0.2 1</ambient>
-            <diffuse>0.8 0.6 0.4 1</diffuse>
-          </material>
+          <geometry><box><size>0.2 16 1</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient><diffuse>0.8 0.6 0.4 1</diffuse></material>
         </visual>
       </link>
     </model>
 
-    <!-- Building 1 - Creates first turn -->
-    <model name="building_1">
+    <!-- Zone 1: Narrow Passage (Challenge for robot width) -->
+    <model name="narrow_passage_left">
       <static>true</static>
-      <pose>-3 2 1 0 0 0</pose>
+      <pose>0 3 0.5 0 0 0</pose>
       <link name="link">
-        <collision name="collision">
-          <geometry>
-            <box><size>3 3 2</size></box>
-          </geometry>
-        </collision>
-        <visual name="visual">
-          <geometry>
-            <box><size>3 3 2</size></box>
-          </geometry>
-          <material>
-            <ambient>0.5 0.5 0.6 1</ambient>
-            <diffuse>0.7 0.7 0.8 1</diffuse>
-          </material>
-        </visual>
+        <collision name="collision"><geometry><box><size>4 0.2 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4 0.2 1</size></box></geometry>
+        <material><ambient>0.5 0.2 0.2 1</ambient><diffuse>0.7 0.3 0.3 1</diffuse></material></visual>
       </link>
     </model>
-
-    <!-- Building 2 - Creates second turn -->
-    <model name="building_2">
+    <model name="narrow_passage_right">
       <static>true</static>
-      <pose>3 -2 1 0 0 0</pose>
+      <pose>0 1.5 0.5 0 0 0</pose>
       <link name="link">
-        <collision name="collision">
-          <geometry>
-            <box><size>3 3 2</size></box>
-          </geometry>
-        </collision>
-        <visual name="visual">
-          <geometry>
-            <box><size>3 3 2</size></box>
-          </geometry>
-          <material>
-            <ambient>0.5 0.5 0.6 1</ambient>
-            <diffuse>0.7 0.7 0.8 1</diffuse>
-          </material>
-        </visual>
+        <collision name="collision"><geometry><box><size>4 0.2 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4 0.2 1</size></box></geometry>
+        <material><ambient>0.5 0.2 0.2 1</ambient><diffuse>0.7 0.3 0.3 1</diffuse></material></visual>
       </link>
     </model>
 
-    <!-- Internal Wall Segment 1 -->
-    <model name="internal_wall_1">
+    <!-- Zone 2: Zigzag Corridor -->
+    <model name="zigzag_1">
       <static>true</static>
-      <pose>0 5 0.5 0 0 0</pose>
+      <pose>-5 5 0.5 0 0 0.785</pose>
       <link name="link">
-        <collision name="collision">
-          <geometry>
-            <box><size>6 0.2 1</size></box>
-          </geometry>
-        </collision>
-        <visual name="visual">
-          <geometry>
-            <box><size>6 0.2 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.4 0.4 0.5 1</ambient>
-            <diffuse>0.6 0.6 0.7 1</diffuse>
-          </material>
-        </visual>
+        <collision name="collision"><geometry><box><size>2 0.5 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2 0.5 1</size></box></geometry>
+        <material><ambient>0.2 0.2 0.6 1</ambient><diffuse>0.3 0.3 0.8 1</diffuse></material></visual>
       </link>
     </model>
-
-    <!-- Internal Wall Segment 2 -->
-    <model name="internal_wall_2">
+    <model name="zigzag_2">
       <static>true</static>
-      <pose>0 -5 0.5 0 0 0</pose>
+      <pose>-3 6.5 0.5 0 0 -0.785</pose>
       <link name="link">
-        <collision name="collision">
-          <geometry>
-            <box><size>6 0.2 1</size></box>
-          </geometry>
-        </collision>
-        <visual name="visual">
-          <geometry>
-            <box><size>6 0.2 1</size></box>
-          </geometry>
-          <material>
-            <ambient>0.4 0.4 0.5 1</ambient>
-            <diffuse>0.6 0.6 0.7 1</diffuse>
-          </material>
-        </visual>
+        <collision name="collision"><geometry><box><size>2 0.5 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2 0.5 1</size></box></geometry>
+        <material><ambient>0.2 0.2 0.6 1</ambient><diffuse>0.3 0.3 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="zigzag_3">
+      <static>true</static>
+      <pose>-5 8 0.5 0 0 0.785</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2 0.5 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2 0.5 1</size></box></geometry>
+        <material><ambient>0.2 0.2 0.6 1</ambient><diffuse>0.3 0.3 0.8 1</diffuse></material></visual>
       </link>
     </model>
 
-    <!-- ====== DYNAMIC OBSTACLES (Moving Pedestrians) ====== -->
+    <!-- Zone 3: Circular Pillars (Smooth trajectory challenge) -->
+    <model name="pillar_1">
+      <static>true</static>
+      <pose>4 4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry>
+        <material><ambient>0.2 0.5 0.2 1</ambient><diffuse>0.3 0.7 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pillar_2">
+      <static>true</static>
+      <pose>5.5 3 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry>
+        <material><ambient>0.2 0.5 0.2 1</ambient><diffuse>0.3 0.7 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="pillar_3">
+      <static>true</static>
+      <pose>4 2 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.3</radius><length>1</length></cylinder></geometry>
+        <material><ambient>0.2 0.5 0.2 1</ambient><diffuse>0.3 0.7 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Zone 4: L-Shape Obstacle (Blind corner) -->
+    <model name="l_shape_part1">
+      <static>true</static>
+      <pose>4 -4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4 0.3 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4 0.3 1</size></box></geometry>
+        <material><ambient>0.7 0.7 0.2 1</ambient><diffuse>0.8 0.8 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="l_shape_part2">
+      <static>true</static>
+      <pose>2 -5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.3 2 1</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.3 2 1</size></box></geometry>
+        <material><ambient>0.7 0.7 0.2 1</ambient><diffuse>0.8 0.8 0.3 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ====== DYNAMIC OBSTACLES ====== -->
     
-    <!-- Pedestrian 1 - Walks horizontally -->
+    <!-- Pedestrian 1 - Horizontal Walker (Existing) -->
     <actor name="pedestrian_1">
       <pose>-6 0 0 0 0 0</pose>
       <skin>
@@ -266,23 +244,14 @@
         <delay_start>0.0</delay_start>
         <auto_start>true</auto_start>
         <trajectory id="0" type="walk">
-          <waypoint>
-            <time>0</time>
-            <pose>-6 0 0 0 0 0</pose>
-          </waypoint>
-          <waypoint>
-            <time>8</time>
-            <pose>6 0 0 0 0 0</pose>
-          </waypoint>
-          <waypoint>
-            <time>16</time>
-            <pose>-6 0 0 0 0 3.14159</pose>
-          </waypoint>
+          <waypoint><time>0</time><pose>-6 0 0 0 0 0</pose></waypoint>
+          <waypoint><time>8</time><pose>6 0 0 0 0 0</pose></waypoint>
+          <waypoint><time>16</time><pose>-6 0 0 0 0 3.14159</pose></waypoint>
         </trajectory>
       </script>
     </actor>
 
-    <!-- Pedestrian 2 - Walks vertically -->
+    <!-- Pedestrian 2 - Vertical Walker (Existing) -->
     <actor name="pedestrian_2">
       <pose>2 -6 0 0 0 1.5708</pose>
       <skin>
@@ -298,18 +267,57 @@
         <delay_start>2.0</delay_start>
         <auto_start>true</auto_start>
         <trajectory id="1" type="walk">
-          <waypoint>
-            <time>0</time>
-            <pose>2 -6 0 0 0 1.5708</pose>
-          </waypoint>
-          <waypoint>
-            <time>10</time>
-            <pose>2 6 0 0 0 1.5708</pose>
-          </waypoint>
-          <waypoint>
-            <time>20</time>
-            <pose>2 -6 0 0 0 -1.5708</pose>
-          </waypoint>
+          <waypoint><time>0</time><pose>2 -6 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>10</time><pose>2 6 0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>20</time><pose>2 -6 0 0 0 -1.5708</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+    <!-- Pedestrian 3 - Diagonal Fast Walker (New) -->
+    <actor name="pedestrian_3">
+      <pose>-5 -5 0 0 0 0.785</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>5.0</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="2" type="walk">
+          <waypoint><time>0</time><pose>-5 -5 0 0 0 0.785</pose></waypoint>
+          <waypoint><time>6</time><pose>0 0 0 0 0 0.785</pose></waypoint>
+          <waypoint><time>12</time><pose>-5 -5 0 0 0 -2.356</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+    <!-- Pedestrian 4 - Patrolling Circle (New - square for simplicity) -->
+    <actor name="pedestrian_4">
+      <pose>5 -5 0 0 0 0</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walk">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>1.0</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="3" type="walk">
+          <waypoint><time>0</time><pose>5 -5 0 0 0 1.57</pose></waypoint>
+          <waypoint><time>4</time><pose>5 -2 0 0 0 3.14</pose></waypoint>
+          <waypoint><time>8</time><pose>2 -2 0 0 0 -1.57</pose></waypoint>
+          <waypoint><time>12</time><pose>2 -5 0 0 0 0</pose></waypoint>
+          <waypoint><time>16</time><pose>5 -5 0 0 0 1.57</pose></waypoint>
         </trajectory>
       </script>
     </actor>

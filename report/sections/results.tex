@@ -1,0 +1,26 @@
+\section{Results and Analysis}
+
+\subsection{Path Optimality}
+The TEB algorithm typically generates shorter and smoother paths in static environments due to its time-elastic optimization. In the Zigzag scenario, TEB is expected to "cut corners" effectively while maintaining safety margins, whereas MPPI, relying on random sampling, might produce slightly suboptimal or "wobbly" paths if the number of samples is insufficient or the temperature parameter is not tuned perfectly.
+
+\subsection{Safety and Obstacle Avoidance}
+In the Dynamic Crossing scenario, both algorithms demonstrate collision avoidance. TEB modifies the local plan by deforming the elastic band behind the moving obstacle or waiting. MPPI's predictive nature allows it to anticipate the collision if the obstacle velocity is modeled, potentially resulting in smoother avoidance maneuvers without stopping. However, in improved TEB, the obstacle constraints are hard constraints, ensuring strict safety distances.
+
+\subsection{Computational Performance}
+TEB's optimization-based approach is generally efficient for small local windows but can become computationally expensive with a high number of obstacles or long horizons (many poses). MPPI is computationally heavy but constant in time complexity (proportional to samples * horizon), making it predictable for real-time systems, especially with GPU acceleration.
+
+\subsection{Summary of Observations}
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Metric} & \textbf{TEB} & \textbf{MPPI} \\
+\hline
+Static Path Smoothness & High & Medium \\
+Dynamic Avoidance & Reactive & Predictive \\
+Narrow Passage & Precision & Variance-dependent \\
+Computation Load & Variable & Constant (High) \\
+\hline
+\end{tabular}
+\caption{Qualitative Comparison of Algorithms}
+\end{table}

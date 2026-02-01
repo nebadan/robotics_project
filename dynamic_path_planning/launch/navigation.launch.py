@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Navigation launch file for Nav2 stack."""
+"""Navigation launch file for Nav2 stack with algorithm selection (MPPI or TEB)."""
 
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 from nav2_common.launch import RewrittenYaml
 
@@ -14,13 +14,15 @@ def generate_launch_description():
     # Package directories
     pkg_share = get_package_share_directory('dynamic_path_planning')
 
-    # Paths
-    nav2_params_path = os.path.join(pkg_share, 'config', 'nav2_params.yaml')
+    # Paths for different algorithms
+    nav2_params_mppi_path = os.path.join(pkg_share, 'config', 'nav2_params.yaml')
+    nav2_params_teb_path = os.path.join(pkg_share, 'config', 'nav2_params_teb.yaml')
     map_path = os.path.join(pkg_share, 'maps', 'map.yaml')
 
     # Launch configurations
     use_sim_time = LaunchConfiguration('use_sim_time')
     autostart = LaunchConfiguration('autostart')
+    algorithm = LaunchConfiguration('algorithm')
 
     # Declare launch arguments
     declare_use_sim_time = DeclareLaunchArgument(
@@ -34,6 +36,17 @@ def generate_launch_description():
         default_value='true',
         description='Automatically start Nav2 lifecycle nodes'
     )
+
+    declare_algorithm = DeclareLaunchArgument(
+        'algorithm',
+        default_value='mppi',
+        description='Local path planning algorithm to use: mppi or teb'
+    )
+
+    # Select parameter file based on algorithm choice
+    nav2_params_path = PythonExpression([
+        "'", nav2_params_teb_path, "' if '", algorithm, "' == 'teb' else '", nav2_params_mppi_path, "'"
+    ])
 
     # Create rewritten yaml with substitutions
     param_substitutions = {
