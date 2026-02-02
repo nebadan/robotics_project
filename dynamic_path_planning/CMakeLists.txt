@@ -21,6 +21,7 @@ install(PROGRAMS
   scripts/metrics_logger.py
   scripts/run_comparison.py
   scripts/analyze_metrics.py
+  scripts/benchmark_runner.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

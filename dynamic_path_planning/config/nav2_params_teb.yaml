@@ -81,37 +81,39 @@ controller_server:
       yaw_goal_tolerance: 0.25
       stateful: true
 
-    # TEB Local Planner - Timed Elastic Band Algorithm
+    # TEB Local Planner - Improved Timed Elastic Band Algorithm
     # Based on paper: "An Improved Timed Elastic Band (TEB) Algorithm of AGV"
+    # Implements: Shortest Distance Constraint + Wall-Following ("walk along the wall") logic
     FollowPath:
       plugin: "teb_local_planner::TebLocalPlannerROS"
       
       # Trajectory Configuration
-      teb_autosize: true
-      dt_ref: 0.3                    # Temporal resolution of trajectory (paper: time interval)
+      teb_autosize: 1.0              # Enable automatic resizing (double type required)
+      dt_ref: 0.3                    # Temporal resolution of trajectory (paper: time interval ΔT)
       dt_hysteresis: 0.1             # Hysteresis for trajectory point changes
       global_plan_overwrite_orientation: true
       allow_init_with_backwards_motion: false
       max_global_plan_lookahead_dist: 3.0
-      global_plan_viapoint_sep: 0.3
+      # Wall-following behavior: via-points allow robot to "walk along the wall"
+      global_plan_viapoint_sep: 0.2  # Reduced separation for tighter wall-following
       global_plan_prune_distance: 1.0
       exact_arc_length: false
       feasibility_check_no_poses: 5
-      publish_feedback: false
+      publish_feedback: true
       
       # Robot Configuration (Differential Drive)
       max_vel_x: 0.5
       max_vel_x_backwards: 0.2
-      max_vel_y: 0.0                 # Non-holonomic robot
+      max_vel_y: 0.0
       max_vel_theta: 1.9
       acc_lim_x: 2.5
       acc_lim_y: 0.0
       acc_lim_theta: 3.2
-      min_turning_radius: 0.0        # Differential drive can turn in place
-      wheelbase: 0.0                 # Not applicable for diff drive
-      footprint_model:
-        type: "circular"
-        radius: 0.2
+      min_turning_radius: 0.0
+      wheelbase: 0.0
+      # Footprint model - use point or circular (simpler format for ROS 2)
+      footprint_model.type: "circular"
+      footprint_model.radius: 0.2
       
       # Goal Tolerance
       xy_goal_tolerance: 0.25
@@ -132,7 +134,8 @@ controller_server:
       costmap_converter_spin_thread: true
       costmap_converter_rate: 5
 
-      # Optimization Parameters (based on improved TEB algorithm paper)
+      # Optimization Parameters (Improved TEB Algorithm from paper)
+      # Key improvements: Shortest Distance Constraint and Wall-Following
       no_inner_iterations: 5
       no_outer_iterations: 4
       optimization_activate: true
@@ -148,12 +151,14 @@ controller_server:
       weight_kinematics_forward_drive: 1.0
       weight_kinematics_turning_radius: 1.0
       weight_optimaltime: 1.0        # Time optimization (paper: f_time)
-      weight_shortest_path: 0.1      # Improved shortest distance (paper improvement)
+      # IMPROVED SHORTEST DISTANCE CONSTRAINT (paper Section 3.2)
+      weight_shortest_path: 5.0      # Increased for improved shortest distance
       weight_obstacle: 100.0         # Obstacle avoidance (paper: f_ob)
       weight_inflation: 0.2
       weight_dynamic_obstacle: 50.0
       weight_dynamic_obstacle_inflation: 0.2
-      weight_viapoint: 1.0           # Path following (paper: f_path)
+      # WALL-FOLLOWING via increased via-point weight (paper Section 3.3)
+      weight_viapoint: 10.0          # Increased for "walk along the wall" behavior
       weight_adapt_factor: 2.0
 
       # Homotopy Class Planner (parallel trajectory planning)

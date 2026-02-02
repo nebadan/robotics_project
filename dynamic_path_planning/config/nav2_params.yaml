@@ -61,7 +61,7 @@ bt_navigator:
 controller_server:
   ros__parameters:
     use_sim_time: true
-    controller_frequency: 20.0
+    controller_frequency: 5.0
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
     min_theta_velocity_threshold: 0.001
@@ -81,12 +81,13 @@ controller_server:
       yaw_goal_tolerance: 0.25
       stateful: true
 
-    # MPPI Controller - Functional successor to TEB
+    # MPPI Controller - Model Predictive Path Integral for dynamic environments
+    # Configured per requirements: batch_size=1000, time_steps=50
     FollowPath:
       plugin: "nav2_mppi_controller::MPPIController"
-      time_steps: 56
-      model_dt: 0.05
-      batch_size: 2000
+      time_steps: 50
+      model_dt: 0.2
+      batch_size: 1000
       ax_max: 3.0
       ax_min: -3.0
       ay_max: 0.0
