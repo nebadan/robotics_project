@@ -33,11 +33,35 @@ class MetricsLogger(Node):
     def __init__(self):
         super().__init__('metrics_logger')
         
-        # Parameters
-        self.declare_parameter('log_dir', '/home/neba/dev/ros2_ws/src/robotics_project/dynamic_path_planning/log')
+        # Parameters - use explicit path that works reliably
+        # First try to find the source directory, fallback to home folder
+        home_dir = os.path.expanduser('~')
+        possible_paths = [
+            os.path.join(home_dir, 'robotics_project', 'dynamic_path_planning', 'log'),
+            os.path.join(home_dir, 'ros2_ws', 'src', 'dynamic_path_planning', 'log'),
+            '/tmp/dynamic_path_planning_logs'
+        ]
+        
+        default_log_dir = possible_paths[0]  # Primary default
+        for path in possible_paths:
+            parent = os.path.dirname(path)
+            if os.path.exists(parent):
+                default_log_dir = path
+                break
+        
+        self.declare_parameter('log_dir', default_log_dir)
         self.log_dir = self.get_parameter('log_dir').get_parameter_value().string_value
-        if not os.path.exists(self.log_dir):
-            os.makedirs(self.log_dir)
+        
+        # Always try to create the log directory
+        try:
+            os.makedirs(self.log_dir, exist_ok=True)
+            self.get_logger().info(f'Log directory: {self.log_dir}')
+        except Exception as e:
+            self.get_logger().error(f'Failed to create log directory {self.log_dir}: {e}')
+            # Fallback to /tmp
+            self.log_dir = '/tmp/dynamic_path_planning_logs'
+            os.makedirs(self.log_dir, exist_ok=True)
+            self.get_logger().warn(f'Using fallback log directory: {self.log_dir}')
             
         # State
         self.is_logging = False
@@ -77,8 +101,11 @@ class MetricsLogger(Node):
         self.get_logger().info('Enhanced Metrics Logger initialized')
 
     def sample_cpu(self):
-        if self.is_logging:
-            self.cpu_samples.append(psutil.cpu_percent())
+        if self.is_logging and HAS_PSUTIL:
+            try:
+                self.cpu_samples.append(psutil.cpu_percent())
+            except Exception:
+                pass  # Ignore CPU sampling errors
 
     def start_logging_callback(self, msg):
         scenario_name = msg.data
@@ -99,14 +126,21 @@ class MetricsLogger(Node):
 
     def stop_logging_callback(self, msg):
         if not self.is_logging:
+            self.get_logger().warn('Stop logging called but logging was not active')
             return
             
         self.is_logging = False
         duration = (self.get_clock().now().nanoseconds / 1e9) - self.start_time
         success = msg.data
         
-        self.save_metrics(duration, success)
-        self.get_logger().info(f'Stopped logging. Duration: {duration:.2f}s, Distance: {self.total_distance:.2f}m')
+        try:
+            self.save_metrics(duration, success)
+            self.get_logger().info(f'Stopped logging. Duration: {duration:.2f}s, Distance: {self.total_distance:.2f}m')
+            self.get_logger().info(f'Results saved to: {self.log_dir}/benchmark_results.csv')
+        except Exception as e:
+            self.get_logger().error(f'Failed to save metrics: {e}')
+            import traceback
+            self.get_logger().error(traceback.format_exc())
 
     def odom_callback(self, msg):
         if not self.is_logging:
@@ -211,9 +245,14 @@ class MetricsLogger(Node):
         avg_cpu = np.mean(self.cpu_samples) if self.cpu_samples else 0.0
         max_cpu = max(self.cpu_samples) if self.cpu_samples else 0.0
         
+        # Ensure log directory exists
+        os.makedirs(self.log_dir, exist_ok=True)
+        
         # Save summary to CSV (required format)
         summary_file = os.path.join(self.log_dir, 'benchmark_results.csv')
         write_header = not os.path.exists(summary_file)
+        
+        self.get_logger().info(f'Writing to: {summary_file}')
         
         with open(summary_file, 'a', newline='') as f:
             writer = csv.writer(f)
@@ -237,6 +276,8 @@ class MetricsLogger(Node):
                            f"{avg_cpu:.2f}",
                            f"{max_cpu:.2f}",
                            success])
+        
+        self.get_logger().info(f'Summary metrics saved successfully')
                            
         # Save time-series data
         ts_file = os.path.join(self.log_dir, f'{self.current_scenario}_timeseries.csv')

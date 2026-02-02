@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.11.17)  1 FEB 2026 10:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.2)  2 FEB 2026 15:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -448,15 +448,25 @@ Package hyperref Info: Link coloring OFF on input line 18.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-(./main.toc)
+(./main.toc [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}])
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
- [1
+ [2]
+(./sections/introduction.tex
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-(./sections/introduction.tex) (./sections/algorithms.tex [2{/usr/share/texmf/fo
-nts/enc/dvips/cm-super/cm-super-ts1.enc}]) (./sections/implementation.tex
+LaTeX Warning: Citation `teb_improved' on page 3 undefined on input line 6.
+
+
+LaTeX Warning: Citation `mppi_nav2' on page 3 undefined on input line 8.
+
+) (./sections/algorithms.tex
+
+LaTeX Warning: Citation `teb_improved' on page 3 undefined on input line 20.
+
+[3]) (./sections/implementation.tex
 Overfull \hbox (162.50264pt too wide) in paragraph at lines 7--8
 []\OT1/cmr/bx/n/12 Controller Server\OT1/cmr/m/n/12 : Hosts the lo-cal plan-ner
  plu-gin. We con-fig-ured both \OT1/cmtt/m/n/12 nav2[]mppi[]controller::MPPICon
@@ -469,40 +479,472 @@ Overfull \hbox (36.3022pt too wide) in paragraph at lines 12--13
 azebo world (\OT1/cmtt/m/n/12 dynamic[]obstacles.sdf\OT1/cmr/m/n/12 )
  []
 
-[3]) (./sections/experiments.tex) (./sections/results.tex [4])
-(./sections/conclusion.tex [5]) (./main.bbl) [6] (./main.aux)
+[4]) (./sections/experiments.tex) (./sections/results.tex [5])
+(./sections/analysis.tex [6] [7] [8]
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.156 Computational Speed & $\bigstar
+                                     $ & $\bigstar\bigstar\bigstar\bigstar\b...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.156 Computational Speed & $\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar\bigstar\b...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.156 ...al Speed & $\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar\bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.156 ... & $\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.156 ...star$ & $\bigstar\bigstar\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.156 ...$\bigstar\bigstar\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.158 Path Efficiency & $\bigstar
+                                 \bigstar$ & $\bigstar\bigstar\bigstar\bigst...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.158 Path Efficiency & $\bigstar\bigstar
+                                         $ & $\bigstar\bigstar\bigstar\bigst...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.158 ...ficiency & $\bigstar\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.158 ... & $\bigstar\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.158 ...star\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.158 ...star$ & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.160 Motion Smoothness & $\bigstar
+                                   \bigstar\bigstar$ & $\bigstar\bigstar\big...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.160 Motion Smoothness & $\bigstar\bigstar
+                                           \bigstar$ & $\bigstar\bigstar\big...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.160 ...on Smoothness & $\bigstar\bigstar\bigstar
+                                                  $ & $\bigstar\bigstar\bigs...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.160 ... & $\bigstar\bigstar\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.160 ...star\bigstar\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.160 ...star\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.160 ...star$ & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.162 Safety Performance & $\bigstar
+                                    \bigstar\bigstar\bigstar$ & $\bigstar\bi...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 Safety Performance & $\bigstar\bigstar
+                                            \bigstar\bigstar$ & $\bigstar\bi...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 ...y Performance & $\bigstar\bigstar\bigstar
+                                                  \bigstar$ & $\bigstar\bigs...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 ...mance & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ & $\bigstar\bigstar\bigs...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.162 ...star\bigstar\bigstar\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 ...star\bigstar\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 ...star\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.162 ...star$ & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.164 Energy Efficiency & $\bigstar
+                                   \bigstar\bigstar$ & $\bigstar\bigstar\big...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.164 Energy Efficiency & $\bigstar\bigstar
+                                           \bigstar$ & $\bigstar\bigstar\big...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.164 ...gy Efficiency & $\bigstar\bigstar\bigstar
+                                                  $ & $\bigstar\bigstar\bigs...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.164 ... & $\bigstar\bigstar\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.164 ...star\bigstar\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.164 ...star\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.164 ...star$ & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.166 Flexibility & $\bigstar
+                             \bigstar\bigstar\bigstar$ & $\bigstar\bigstar\b...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.166 Flexibility & $\bigstar\bigstar
+                                     \bigstar\bigstar$ & $\bigstar\bigstar\b...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.166 Flexibility & $\bigstar\bigstar\bigstar
+                                             \bigstar$ & $\bigstar\bigstar\b...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.166 ...ility & $\bigstar\bigstar\bigstar\bigstar
+                                                  $ & $\bigstar\bigstar\bigs...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+<recently read> \bigstar 
+                         
+l.166 ...star\bigstar\bigstar\bigstar$ & $\bigstar
+                                                  \bigstar\bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.166 ...star\bigstar\bigstar$ & $\bigstar\bigstar
+                                                  \bigstar$ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+! Undefined control sequence.
+l.166 ...star\bigstar$ & $\bigstar\bigstar\bigstar
+                                                  $ \\
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+[9]
+<figures/metrics_comparison.pdf, id=252, 860.36917pt x 429.11504pt>
+File: figures/metrics_comparison.pdf Graphic file (type pdf)
+<use figures/metrics_comparison.pdf>
+Package pdftex.def Info: figures/metrics_comparison.pdf  used on input line 189
+.
+(pdftex.def)             Requested size: 452.9679pt x 225.92389pt.
+<figures/velocity_profiles.pdf, id=253, 715.57904pt x 427.5147pt>
+File: figures/velocity_profiles.pdf Graphic file (type pdf)
+<use figures/velocity_profiles.pdf>
+Package pdftex.def Info: figures/velocity_profiles.pdf  used on input line 196.
+
+(pdftex.def)             Requested size: 452.9679pt x 270.62077pt.
+<figures/angular_velocity.pdf, id=254, 725.21501pt x 427.5147pt>
+File: figures/angular_velocity.pdf Graphic file (type pdf)
+<use figures/angular_velocity.pdf>
+Package pdftex.def Info: figures/angular_velocity.pdf  used on input line 203.
+(pdftex.def)             Requested size: 452.9679pt x 267.03293pt.
+<figures/trajectory_comparison.pdf, id=255, 570.98819pt x 539.0056pt>
+File: figures/trajectory_comparison.pdf Graphic file (type pdf)
+<use figures/trajectory_comparison.pdf>
+Package pdftex.def Info: figures/trajectory_comparison.pdf  used on input line 
+210.
+(pdftex.def)             Requested size: 362.37569pt x 342.0838pt.
+<figures/obstacle_distance.pdf, id=256, 715.5pt x 282.9747pt>
+File: figures/obstacle_distance.pdf Graphic file (type pdf)
+<use figures/obstacle_distance.pdf>
+Package pdftex.def Info: figures/obstacle_distance.pdf  used on input line 217.
+
+(pdftex.def)             Requested size: 452.9679pt x 179.15152pt.
+) (./sections/conclusion.tex)
+No file main.bbl.
+[10] [11 <./figures/metrics_comparison.pdf> <./figures/velocity_profiles.pdf>]
+[12 <./figures/angular_velocity.pdf> <./figures/trajectory_comparison.pdf>]
+[13 <./figures/obstacle_distance.pdf>] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 2733C4146834D51BE6891A4321B710BE;2520.
+(rerunfilecheck)             Checksum: 79A9799B3D069BCEC4E6ECAD85B02731;5557.
  ) 
 Here is how much of TeX's memory you used:
- 12598 strings out of 474222
- 198661 string characters out of 5748732
+ 12703 strings out of 476182
+ 201152 string characters out of 5795596
  1937975 words of memory out of 5000000
- 34659 multiletter control sequences out of 15000+600000
- 565823 words of font info for 63 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 75i,8n,79p,664b,508s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
-/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-sy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti12.pf
-b></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12.pfb></us
-r/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb>
-Output written on main.pdf (6 pages, 177396 bytes).
+ 34471 multiletter control sequences out of 15000+600000
+ 565476 words of font info for 62 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 75i,9n,79p,606b,510s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.6
+00pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt12
+.pfb>
+Output written on main.pdf (13 pages, 454992 bytes).
 PDF statistics:
- 217 PDF objects out of 1000 (max. 8388607)
- 179 compressed objects within 2 object streams
- 38 named destinations out of 1000 (max. 500000)
- 137 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 616 PDF objects out of 1000 (max. 8388607)
+ 342 compressed objects within 4 object streams
+ 80 named destinations out of 1000 (max. 500000)
+ 306 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -310,8 +310,8 @@ message(STATUS "Execute custom install script")
 
 # begin of custom install code
 
-# install(PROGRAMS "scripts/goal_publisher.py" "scripts/odom_to_tf.py" "DESTINATION" "lib/dynamic_path_planning")
-ament_cmake_symlink_install_programs("/home/yonas-t/robotics_project/dynamic_path_planning" PROGRAMS "scripts/goal_publisher.py" "scripts/odom_to_tf.py" "DESTINATION" "lib/dynamic_path_planning")
+# install(PROGRAMS "scripts/goal_publisher.py" "scripts/odom_to_tf.py" "scripts/metrics_logger.py" "scripts/run_comparison.py" "scripts/analyze_metrics.py" "scripts/benchmark_runner.py" "scripts/generate_map.py" "DESTINATION" "lib/dynamic_path_planning")
+ament_cmake_symlink_install_programs("/home/yonas-t/robotics_project/dynamic_path_planning" PROGRAMS "scripts/goal_publisher.py" "scripts/odom_to_tf.py" "scripts/metrics_logger.py" "scripts/run_comparison.py" "scripts/analyze_metrics.py" "scripts/benchmark_runner.py" "scripts/generate_map.py" "DESTINATION" "lib/dynamic_path_planning")
 
 # install(DIRECTORY "config" "description" "launch" "worlds" "maps" "DESTINATION" "share/dynamic_path_planning")
 ament_cmake_symlink_install_directory("/home/yonas-t/robotics_project/dynamic_path_planning" DIRECTORY "config" "description" "launch" "worlds" "maps" "DESTINATION" "share/dynamic_path_planning")

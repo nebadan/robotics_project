@@ -1,6 +1,13 @@
 /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/goal_publisher.py
 /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/odom_to_tf.py
+/home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/metrics_logger.py
+/home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/run_comparison.py
+/home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/analyze_metrics.py
+/home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/benchmark_runner.py
+/home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/generate_map.py
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params.yaml
+/home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params_dwb.yaml
+/home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params_teb.yaml
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/rviz_config.rviz
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/gazebo_plugins.xacro
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/robot.urdf.xacro
@@ -9,6 +16,7 @@
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/navigation.launch.py
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/simulation.launch.py
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/worlds/dynamic_obstacles.sdf
+/home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/worlds/dynamic_test.world
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.pgm
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.yaml
 /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/package_run_dependencies/dynamic_path_planning

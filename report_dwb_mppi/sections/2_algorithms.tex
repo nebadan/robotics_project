@@ -1,0 +1,241 @@
+\section{Navigation Algorithms}
+\label{sec:algorithms}
+
+This section presents the theoretical foundations and implementation details of the two local path planning algorithms evaluated in this project: the Dynamic Window Approach (DWB) and Model Predictive Path Integral (MPPI) control.
+
+\subsection{Dynamic Window Approach (DWB)}
+\label{subsec:dwb}
+
+\subsubsection{Algorithm Overview}
+
+The Dynamic Window Approach, originally proposed by Fox et al. \cite{fox1997dwa}, is a velocity-based local planning algorithm that operates in the robot's velocity space $(v, \omega)$, where $v$ is linear velocity and $\omega$ is angular velocity. The key insight of DWB is to restrict the search space to velocities that are:
+
+\begin{enumerate}
+    \item \textbf{Admissible:} The robot can safely stop before reaching any obstacle.
+    \item \textbf{Reachable:} The velocities can be achieved within one control cycle given the robot's acceleration limits.
+\end{enumerate}
+
+\subsubsection{Mathematical Formulation}
+
+The dynamic window $V_d$ is defined as:
+\begin{equation}
+V_d = \{(v, \omega) \mid v \in [v_c - \dot{v}\Delta t, v_c + \dot{v}\Delta t], \omega \in [\omega_c - \dot{\omega}\Delta t, \omega_c + \dot{\omega}\Delta t]\}
+\end{equation}
+
+where $(v_c, \omega_c)$ are the current velocities, $(\dot{v}, \dot{\omega})$ are the acceleration limits, and $\Delta t$ is the control period.
+
+The objective function combines multiple criteria (critics):
+\begin{equation}
+G(v, \omega) = \sum_{i} w_i \cdot \text{critic}_i(v, \omega)
+\end{equation}
+
+where the critics evaluate:
+\begin{itemize}
+    \item \textbf{PathAlign:} How well the trajectory aligns with the global path
+    \item \textbf{GoalAlign:} Heading alignment toward the goal
+    \item \textbf{PathDist:} Distance from the trajectory to the global path
+    \item \textbf{GoalDist:} Distance from trajectory endpoint to goal
+    \item \textbf{BaseObstacle:} Proximity to obstacles (penalizes close approaches)
+    \item \textbf{Oscillation:} Penalizes back-and-forth motion
+\end{itemize}
+
+\subsubsection{Pseudocode}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.9\textwidth}
+\textbf{Algorithm 1: Dynamic Window Approach (DWB)}\\[0.3em]
+\rule{\textwidth}{0.4pt}\\[0.3em]
+\textbf{Input:} Current pose $(x, y, \theta)$, velocity $(v_c, \omega_c)$, global path, costmap\\
+\textbf{Output:} Optimal velocity command $(v^*, \omega^*)$\\[0.3em]
+\begin{tabular}{rl}
+1: & Compute dynamic window $V_d$ based on acceleration limits\\
+2: & Sample velocity pairs $(v_i, \omega_j)$ from $V_d$\\
+3: & \textbf{for each} $(v_i, \omega_j) \in V_d$ \textbf{do}\\
+4: & \quad Simulate trajectory for $t_{sim}$ seconds\\
+5: & \quad \textbf{if} trajectory collides with obstacle \textbf{then}\\
+6: & \quad\quad Mark as inadmissible and continue\\
+7: & \quad \textbf{end if}\\
+8: & \quad Compute critic scores: $score = \sum_k w_k \cdot \text{critic}_k(v_i, \omega_j)$\\
+9: & \textbf{end for}\\
+10: & $(v^*, \omega^*) = \arg\max_{(v,\omega)} G(v, \omega)$\\
+11: & \textbf{return} $(v^*, \omega^*)$\\
+\end{tabular}\\[0.3em]
+\rule{\textwidth}{0.4pt}
+\end{minipage}
+\caption{Dynamic Window Approach (DWB) pseudocode}
+\label{alg:dwb}
+\end{figure}
+
+\subsubsection{Key Parameters}
+
+Table~\ref{tab:dwb_params} lists the key DWB parameters used in this project.
+
+\begin{table}[htbp]
+\centering
+\caption{DWB Controller Parameters}
+\label{tab:dwb_params}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+\texttt{vx\_samples} & 20 & Number of linear velocity samples \\
+\texttt{vtheta\_samples} & 20 & Number of angular velocity samples \\
+\texttt{sim\_time} & 1.7 s & Trajectory simulation time \\
+\texttt{max\_vel\_x} & 0.5 m/s & Maximum linear velocity \\
+\texttt{max\_vel\_theta} & 1.9 rad/s & Maximum angular velocity \\
+\texttt{acc\_lim\_x} & 2.5 m/s$^2$ & Linear acceleration limit \\
+\texttt{acc\_lim\_theta} & 3.2 rad/s$^2$ & Angular acceleration limit \\
+\texttt{controller\_frequency} & 10 Hz & Control loop frequency \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model Predictive Path Integral (MPPI)}
+\label{subsec:mppi}
+
+\subsubsection{Algorithm Overview}
+
+Model Predictive Path Integral (MPPI) is a sampling-based optimal control algorithm that belongs to the family of Model Predictive Control (MPC) methods \cite{williams2017mppi}. Unlike traditional MPC that solves an optimization problem analytically or numerically, MPPI uses stochastic sampling to explore the control space and find optimal trajectories.
+
+The key innovation of MPPI is its derivation from the path integral formulation of stochastic optimal control, which provides a principled way to combine trajectory samples based on their costs \cite{dergachev2022mppi}.
+
+\subsubsection{Mathematical Formulation}
+
+MPPI generates $K$ noisy control sequences by adding Gaussian noise to a nominal control sequence:
+\begin{equation}
+\mathbf{u}_k^{(i)} = \mathbf{u}^{nom}_k + \epsilon_k^{(i)}, \quad \epsilon_k^{(i)} \sim \mathcal{N}(0, \Sigma)
+\end{equation}
+
+Each sampled trajectory is evaluated using a cost function $S^{(i)}$ that penalizes:
+\begin{itemize}
+    \item Deviation from the global path
+    \item Proximity to obstacles
+    \item Goal distance
+    \item Control effort
+\end{itemize}
+
+The optimal control is computed as a weighted average:
+\begin{equation}
+\mathbf{u}^*_k = \mathbf{u}^{nom}_k + \sum_{i=1}^{K} w_i \epsilon_k^{(i)}
+\end{equation}
+
+where the weights are computed using the softmax of negative costs:
+\begin{equation}
+w_i = \frac{\exp(-\frac{1}{\lambda} S^{(i)})}{\sum_{j=1}^{K} \exp(-\frac{1}{\lambda} S^{(j)})}
+\end{equation}
+
+and $\lambda$ is a temperature parameter controlling the sharpness of the weighting.
+
+\subsubsection{Pseudocode}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.9\textwidth}
+\textbf{Algorithm 2: Model Predictive Path Integral (MPPI)}\\[0.3em]
+\rule{\textwidth}{0.4pt}\\[0.3em]
+\textbf{Input:} Current state $\mathbf{x}_0$, nominal control $\mathbf{U}^{nom}$, global path, costmap\\
+\textbf{Output:} Optimal control sequence $\mathbf{U}^*$\\[0.3em]
+\begin{tabular}{rl}
+1: & \textbf{for} $i = 1$ to $K$ (batch size) \textbf{do}\\
+2: & \quad Sample noise: $\boldsymbol{\epsilon}^{(i)} \sim \mathcal{N}(0, \Sigma)$\\
+3: & \quad Perturbed controls: $\mathbf{U}^{(i)} = \mathbf{U}^{nom} + \boldsymbol{\epsilon}^{(i)}$\\
+4: & \quad Rollout trajectory using robot dynamics model\\
+5: & \quad Compute cost $S^{(i)}$ from path alignment, obstacles, goal distance\\
+6: & \textbf{end for}\\
+7: & Compute weights: $w_i = \text{softmax}(-S^{(i)} / \lambda)$\\
+8: & Update control: $\mathbf{U}^* = \mathbf{U}^{nom} + \sum_i w_i \boldsymbol{\epsilon}^{(i)}$\\
+9: & Shift control sequence for next iteration\\
+10: & \textbf{return} First control from $\mathbf{U}^*$\\
+\end{tabular}\\[0.3em]
+\rule{\textwidth}{0.4pt}
+\end{minipage}
+\caption{Model Predictive Path Integral (MPPI) pseudocode}
+\label{alg:mppi}
+\end{figure}
+
+\subsubsection{Key Parameters}
+
+Table~\ref{tab:mppi_params} lists the key MPPI parameters used in this project.
+
+\begin{table}[htbp]
+\centering
+\caption{MPPI Controller Parameters}
+\label{tab:mppi_params}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Description} \\
+\midrule
+\texttt{batch\_size} & 1000 & Number of trajectory samples \\
+\texttt{time\_steps} & 50 & Prediction horizon length \\
+\texttt{model\_dt} & 0.2 s & Time step for dynamics integration \\
+\texttt{vx\_max} & 0.5 m/s & Maximum linear velocity \\
+\texttt{wz\_max} & 1.9 rad/s & Maximum angular velocity \\
+\texttt{ax\_max} & 3.0 m/s$^2$ & Linear acceleration limit \\
+\texttt{az\_max} & 3.5 rad/s$^2$ & Angular acceleration limit \\
+\texttt{controller\_frequency} & 5 Hz & Control loop frequency \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implementation Details}
+
+\subsubsection{System Flow Diagram}
+
+Figure~\ref{fig:nav_flow} illustrates the overall navigation system flow, showing how both local planners integrate with the Nav2 framework.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    box/.style={rectangle, draw, text centered, minimum height=1cm, minimum width=2.5cm, fill=blue!10},
+    arrow/.style={->, thick}
+]
+    % Nodes
+    \node[box] (goal) {Goal Pose};
+    \node[box, below=of goal] (bt) {BT Navigator};
+    \node[box, below=of bt] (planner) {Global Planner};
+    \node[box, below=of planner] (controller) {Controller Server};
+    \node[box, below left=1cm and 1.5cm of controller] (dwb) {DWB};
+    \node[box, below right=1cm and 1.5cm of controller] (mppi) {MPPI};
+    \node[box, below=2.5cm of controller] (cmdvel) {cmd\_vel};
+    
+    % Arrows
+    \draw[arrow] (goal) -- (bt);
+    \draw[arrow] (bt) -- (planner);
+    \draw[arrow] (planner) -- node[right] {global path} (controller);
+    \draw[arrow] (controller) -- (dwb);
+    \draw[arrow] (controller) -- (mppi);
+    \draw[arrow] (dwb) |- (cmdvel);
+    \draw[arrow] (mppi) |- (cmdvel);
+    
+    % Labels
+    \node[right=0.5cm of controller, text width=3cm, font=\small] {Selectable via launch argument};
+    
+\end{tikzpicture}
+\caption{Navigation system flow diagram showing the integration of DWB and MPPI controllers within the Nav2 framework.}
+\label{fig:nav_flow}
+\end{figure}
+
+\subsubsection{Comparison of Approaches}
+
+Table~\ref{tab:algo_comparison} provides a theoretical comparison of the two algorithms.
+
+\begin{table}[htbp]
+\centering
+\caption{Theoretical Comparison of DWB and MPPI}
+\label{tab:algo_comparison}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Aspect} & \textbf{DWB} & \textbf{MPPI} \\
+\midrule
+Search Space & Velocity $(v, \omega)$ & Control sequence \\
+Optimization & Grid sampling + scoring & Stochastic sampling \\
+Horizon & Single time step & Multiple time steps \\
+Samples & $20 \times 20 = 400$ & 1000 trajectories \\
+Computation & Deterministic & Stochastic \\
+Parallelizable & Limited & Highly (GPU-capable) \\
+Cost Function & Weighted critics & Arbitrary differentiable \\
+\bottomrule
+\end{tabular}
+\end{table}

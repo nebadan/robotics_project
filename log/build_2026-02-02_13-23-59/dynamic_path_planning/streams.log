@@ -1,0 +1,57 @@
+[0.008s] Invoking command in '/home/yonas-t/robotics_project/build/dynamic_path_planning': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/yonas-t/robotics_project/dynamic_path_planning -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/yonas-t/robotics_project/install/dynamic_path_planning
+[0.016s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.148s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.153s] -- Found rclpy: 7.1.6 (/opt/ros/jazzy/share/rclpy/cmake)
+[0.153s] -- Found std_msgs: 5.3.6 (/opt/ros/jazzy/share/std_msgs/cmake)
+[0.172s] -- Found rosidl_generator_c: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.178s] -- Found rosidl_generator_cpp: 4.6.6 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.187s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.196s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.214s] -- Found geometry_msgs: 5.3.6 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[0.224s] -- Found sensor_msgs: 5.3.6 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.247s] -- Found nav_msgs: 5.3.6 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.263s] -- Found xacro: 2.1.1 (/opt/ros/jazzy/share/xacro/cmake)
+[0.314s] -- Configuring done (0.3s)
+[0.316s] -- Generating done (0.0s)
+[0.317s] -- Build files have been written to: /home/yonas-t/robotics_project/build/dynamic_path_planning
+[0.320s] Invoked command in '/home/yonas-t/robotics_project/build/dynamic_path_planning' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/yonas-t/robotics_project/dynamic_path_planning -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/yonas-t/robotics_project/install/dynamic_path_planning
+[0.321s] Invoking command in '/home/yonas-t/robotics_project/build/dynamic_path_planning': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/yonas-t/robotics_project/build/dynamic_path_planning -- -j8 -l8
+[0.346s] Invoked command in '/home/yonas-t/robotics_project/build/dynamic_path_planning' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/yonas-t/robotics_project/build/dynamic_path_planning -- -j8 -l8
+[0.354s] Invoking command in '/home/yonas-t/robotics_project/build/dynamic_path_planning': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/yonas-t/robotics_project/build/dynamic_path_planning
+[0.358s] -- Install configuration: ""
+[0.358s] -- Execute custom install script
+[0.359s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/goal_publisher.py
+[0.359s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/odom_to_tf.py
+[0.359s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/metrics_logger.py
+[0.359s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/run_comparison.py
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/analyze_metrics.py
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/lib/dynamic_path_planning/benchmark_runner.py
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params.yaml
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/nav2_params_teb.yaml
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/config/rviz_config.rviz
+[0.360s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/gazebo_plugins.xacro
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/robot.urdf.xacro
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/robot_core.xacro
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/description/sensors.xacro
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/navigation.launch.py
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/launch/simulation.launch.py
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/worlds/dynamic_obstacles.sdf
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/worlds/dynamic_test.world
+[0.361s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.pgm
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/maps/map.yaml
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/package_run_dependencies/dynamic_path_planning
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/parent_prefix_path/dynamic_path_planning
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/ament_prefix_path.sh
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/ament_prefix_path.dsv
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/path.sh
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/environment/path.dsv
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.bash
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.sh
+[0.362s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.zsh
+[0.363s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/local_setup.dsv
+[0.363s] -- Symlinking: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/package.dsv
+[0.365s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/ament_index/resource_index/packages/dynamic_path_planning
+[0.365s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/cmake/dynamic_path_planningConfig.cmake
+[0.366s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/cmake/dynamic_path_planningConfig-version.cmake
+[0.366s] -- Up-to-date symlink: /home/yonas-t/robotics_project/install/dynamic_path_planning/share/dynamic_path_planning/package.xml
+[0.366s] Invoked command in '/home/yonas-t/robotics_project/build/dynamic_path_planning' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/yonas-t/robotics_project/build/dynamic_path_planning

@@ -22,6 +22,7 @@ install(PROGRAMS
   scripts/run_comparison.py
   scripts/analyze_metrics.py
   scripts/benchmark_runner.py
+  scripts/generate_map.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

@@ -1,0 +1,71 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit}
+
+% Page geometry
+\geometry{margin=1in}
+
+% Hyperref setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    citecolor=blue,
+}
+
+% Code listing style
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+}
+
+% Algorithm style - using algpseudocode
+
+% Title
+\title{Comparative Analysis of DWB and MPPI Navigation Algorithms for Dynamic Path Planning in ROS 2}
+\author{Dynamic Path Planning Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report presents a comprehensive comparative analysis of two local path planning algorithms for autonomous mobile robot navigation in dynamic environments: the Dynamic Window Approach (DWB) and Model Predictive Path Integral (MPPI) control. Both algorithms are evaluated within a ROS 2 Jazzy simulation environment using the Nav2 navigation framework. We describe the theoretical foundations of each algorithm, detail the system design including robot model, sensor configuration, and ROS 2 architecture, and present quantitative and qualitative performance analyses. Our experimental results demonstrate that DWB offers superior computational efficiency with 11.3$\times$ faster planning times, while both algorithms maintain equivalent safety margins. This work provides insights for practitioners selecting local planning algorithms for mobile robot applications.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% Include sections
+\input{sections/1_introduction}
+\input{sections/2_algorithms}
+\input{sections/3_design_choices}
+\input{sections/4_performance_analysis}
+\input{sections/5_challenges}
+\input{sections/6_conclusion}
+
+% Bibliography
+\bibliographystyle{ieeetr}
+\bibliography{bibliography}
+
+\end{document}

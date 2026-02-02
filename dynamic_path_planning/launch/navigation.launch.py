@@ -17,6 +17,7 @@ def generate_launch_description():
     # Paths for different algorithms
     nav2_params_mppi_path = os.path.join(pkg_share, 'config', 'nav2_params.yaml')
     nav2_params_teb_path = os.path.join(pkg_share, 'config', 'nav2_params_teb.yaml')
+    nav2_params_dwb_path = os.path.join(pkg_share, 'config', 'nav2_params_dwb.yaml')
     map_path = os.path.join(pkg_share, 'maps', 'map.yaml')
 
     # Launch configurations
@@ -40,12 +41,14 @@ def generate_launch_description():
     declare_algorithm = DeclareLaunchArgument(
         'algorithm',
         default_value='mppi',
-        description='Local path planning algorithm to use: mppi or teb'
+        description='Local path planning algorithm to use: mppi, dwb, or teb'
     )
 
     # Select parameter file based on algorithm choice
+    # Priority: teb -> dwb -> mppi (default)
     nav2_params_path = PythonExpression([
-        "'", nav2_params_teb_path, "' if '", algorithm, "' == 'teb' else '", nav2_params_mppi_path, "'"
+        "'", nav2_params_teb_path, "' if '", algorithm, "' == 'teb' else ",
+        "('", nav2_params_dwb_path, "' if '", algorithm, "' == 'dwb' else '", nav2_params_mppi_path, "')"
     ])
 
     # Create rewritten yaml with substitutions
@@ -185,6 +188,7 @@ def generate_launch_description():
         stdout_linebuf_envvar,
         declare_use_sim_time,
         declare_autostart,
+        declare_algorithm,
         map_server,
         controller_server,
         smoother_server,

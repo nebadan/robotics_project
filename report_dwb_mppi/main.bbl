@@ -1,0 +1,42 @@
+\begin{thebibliography}{1}
+
+\bibitem{thrun2005probabilistic}
+S.~Thrun, W.~Burgard, and D.~Fox, {\em Probabilistic Robotics}.
+\newblock MIT Press, 2005.
+
+\bibitem{li2024iadwa}
+H.~Li, Y.~Zhang, and X.~Wang, ``Research on autonomous navigation of mobile
+  robots based on {IA-DWA} algorithm,'' {\em Scientific Reports}, vol.~14,
+  p.~84858, 2024.
+
+\bibitem{quinlan1993elastic}
+S.~Quinlan and O.~Khatib, ``Elastic bands: Connecting path planning and
+  control,'' in {\em Proceedings IEEE International Conference on Robotics and
+  Automation}, pp.~802--807, IEEE, 1993.
+
+\bibitem{fox1997dwa}
+D.~Fox, W.~Burgard, and S.~Thrun, ``The dynamic window approach to collision
+  avoidance,'' {\em IEEE Robotics \& Automation Magazine}, vol.~4, no.~1,
+  pp.~23--33, 1997.
+
+\bibitem{williams2017mppi}
+G.~Williams, P.~Drews, B.~Goldfain, J.~M. Rehg, and E.~A. Theodorou, ``Model
+  predictive path integral control: From theory to parallel computation,'' {\em
+  Journal of Guidance, Control, and Dynamics}, vol.~40, no.~2, pp.~344--357,
+  2017.
+
+\bibitem{nav2docs}
+{Open Robotics}, ``{Nav2} documentation: Navigation 2.''
+  \url{https://docs.nav2.org/}, 2024.
+\newblock Accessed: 2024.
+
+\bibitem{dergachev2022mppi}
+S.~Dergachev, K.~Muravyev, and K.~Yakovlev, ``{2.5D} mapping, pathfinding and
+  path following for navigation of a differential drive robot in uneven
+  terrain,'' {\em arXiv preprint arXiv:2209.07252}, 2022.
+
+\bibitem{macenski2023nav2}
+S.~Macenski, F.~Martin, R.~White, and J.~Ginés~Clavero, ``The marathon 2: A
+  navigation system,'' {\em IEEE Robotics \& Automation Magazine}, 2023.
+
+\end{thebibliography}

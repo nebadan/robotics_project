@@ -1,0 +1,3 @@
+Scenario,Algorithm,Trial,planning_time_ms,distance_to_pedestrian_min,total_path_length,angular_jitter_rad,time_to_goal,avg_cpu_percent,max_cpu_percent,success
+mppi_test_1,mppi,1,1027.51,0.1202,5365.9482,12.521773,106.0974,46.64,58.10,True
+dwb_test_1,dwb,1,90.95,0.1201,3380.8584,11.858310,59.3486,45.91,56.40,True

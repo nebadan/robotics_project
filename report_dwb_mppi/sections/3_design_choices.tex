@@ -1,0 +1,263 @@
+\section{Design Choices}
+\label{sec:design}
+
+This section details the system design decisions made for this project, including the robot model, sensor configuration, ROS 2 architecture, and the rationale behind these choices.
+
+\subsection{Robot Model}
+\label{subsec:robot}
+
+\subsubsection{Robot Type and Configuration}
+
+The project uses a custom differential drive mobile robot designed for indoor navigation scenarios. Table~\ref{tab:robot_specs} summarizes the robot's physical specifications.
+
+\begin{table}[htbp]
+\centering
+\caption{Robot Physical Specifications}
+\label{tab:robot_specs}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Drive Type & Differential drive \\
+Base Shape & Cylindrical \\
+Base Radius & 0.15 m \\
+Base Height & 0.10 m \\
+Total Mass & 5.0 kg (base) + 1.0 kg (wheels) \\
+Wheel Radius & 0.05 m \\
+Wheel Width & 0.04 m \\
+Wheel Separation & 0.26 m \\
+Caster Wheels & 2 (front and rear, 0.025 m radius) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Kinematic Model}
+
+The differential drive robot follows the standard kinematic equations:
+\begin{align}
+\dot{x} &= v \cos(\theta) \\
+\dot{y} &= v \sin(\theta) \\
+\dot{\theta} &= \omega
+\end{align}
+
+where $(x, y)$ is the robot position, $\theta$ is the heading, $v$ is linear velocity, and $\omega$ is angular velocity.
+
+The wheel velocities are related to the robot velocities by:
+\begin{align}
+v_L &= v - \omega \cdot \frac{d}{2} \\
+v_R &= v + \omega \cdot \frac{d}{2}
+\end{align}
+
+where $d = 0.26$ m is the wheel separation distance.
+
+\subsubsection{Key Assumptions}
+
+\begin{itemize}
+    \item \textbf{Planar motion:} The robot operates on a flat ground plane with no elevation changes.
+    \item \textbf{No slip:} Wheel-ground contact is assumed to have sufficient friction for no-slip conditions.
+    \item \textbf{Rigid body:} The robot chassis is treated as a rigid body.
+    \item \textbf{Point mass inertia:} Simplified inertia calculations using cylinder and sphere approximations.
+\end{itemize}
+
+\subsection{Sensors}
+\label{subsec:sensors}
+
+The robot is equipped with multiple sensors for navigation and environment perception. Table~\ref{tab:sensors} summarizes the sensor configuration.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensor Configuration}
+\label{tab:sensors}
+\begin{tabular}{llll}
+\toprule
+\textbf{Sensor} & \textbf{Purpose} & \textbf{Frequency} & \textbf{Key Specifications} \\
+\midrule
+2D LiDAR & Obstacle detection & 10 Hz & 360$^\circ$ FOV, 0.12--10 m range \\
+ & Localization (AMCL) & & 1$^\circ$ angular resolution \\
+\midrule
+Camera & Visual perception & 30 Hz & RGB, 640$\times$480 \\
+ & (Future use) & & 60$^\circ$ horizontal FOV \\
+\midrule
+Wheel Encoders & Odometry & 50 Hz & Differential motion model \\
+ & Velocity feedback & & Integrated in Gazebo sim \\
+\midrule
+IMU & Orientation & 100 Hz & 3-axis gyroscope \\
+ & (Simulated) & & 3-axis accelerometer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{LiDAR (Primary Sensor)}
+
+The 2D LiDAR is the primary sensor for navigation, providing:
+\begin{itemize}
+    \item \textbf{Obstacle Detection:} Real-time detection of obstacles for local costmap updates.
+    \item \textbf{Localization:} Scan matching for AMCL (Adaptive Monte Carlo Localization).
+    \item \textbf{Costmap Updates:} Both local (5m $\times$ 5m rolling window) and global costmaps.
+\end{itemize}
+
+\textbf{Limitations:}
+\begin{itemize}
+    \item Cannot detect low obstacles below the scan plane.
+    \item Limited to 2D perception (no height information).
+    \item Maximum range of 10m may be insufficient for large open areas.
+\end{itemize}
+
+\subsubsection{Wheel Odometry}
+
+Wheel encoders provide odometry estimates using the differential motion model:
+\begin{equation}
+\begin{pmatrix} x_{t+1} \\ y_{t+1} \\ \theta_{t+1} \end{pmatrix} = 
+\begin{pmatrix} x_t + \delta_{trans} \cos(\theta_t + \delta_{rot1}) \\
+y_t + \delta_{trans} \sin(\theta_t + \delta_{rot1}) \\
+\theta_t + \delta_{rot1} + \delta_{rot2} \end{pmatrix}
+\end{equation}
+
+\textbf{Limitations:}
+\begin{itemize}
+    \item Accumulates drift over time.
+    \item Susceptible to wheel slip errors.
+    \item Requires fusion with other sensors for accurate long-term localization.
+\end{itemize}
+
+\subsection{ROS 2 Architecture}
+\label{subsec:ros2}
+
+\subsubsection{Overall System Architecture}
+
+The system is built on ROS 2 Jazzy using the Nav2 navigation framework \cite{nav2docs, macenski2023nav2}. Figure~\ref{fig:architecture} shows the high-level node architecture.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.5cm,
+    box/.style={rectangle, draw, text centered, minimum height=0.8cm, minimum width=2.2cm, font=\small, fill=blue!10},
+    topic/.style={rectangle, draw, rounded corners, text centered, minimum height=0.6cm, font=\footnotesize, fill=green!10},
+    arrow/.style={->, thick}
+]
+    % Simulation layer
+    \node[box, fill=orange!20] (gazebo) {Gazebo Sim};
+    \node[box, fill=orange!20, right=of gazebo] (robot_state) {Robot State Publisher};
+    
+    % Sensor topics
+    \node[topic, below=of gazebo] (scan) {/scan};
+    \node[topic, right=of scan] (odom) {/odom};
+    
+    % Navigation layer
+    \node[box, below=1.5cm of scan] (amcl) {AMCL};
+    \node[box, right=of amcl] (map_server) {Map Server};
+    \node[box, below=of amcl] (costmap_local) {Local Costmap};
+    \node[box, right=of costmap_local] (costmap_global) {Global Costmap};
+    
+    % Planning layer
+    \node[box, below=of costmap_local] (controller) {Controller Server};
+    \node[box, right=of controller] (planner) {Planner Server};
+    \node[box, below=of controller] (bt) {BT Navigator};
+    
+    % Output
+    \node[topic, left=of controller] (cmdvel) {/cmd\_vel};
+    
+    % Arrows
+    \draw[arrow] (gazebo) -- (scan);
+    \draw[arrow] (gazebo) -- (odom);
+    \draw[arrow] (scan) -- (amcl);
+    \draw[arrow] (scan) -- (costmap_local);
+    \draw[arrow] (amcl) -- (costmap_local);
+    \draw[arrow] (map_server) -- (costmap_global);
+    \draw[arrow] (costmap_local) -- (controller);
+    \draw[arrow] (costmap_global) -- (planner);
+    \draw[arrow] (planner) -- (bt);
+    \draw[arrow] (bt) -- (controller);
+    \draw[arrow] (controller) -- (cmdvel);
+    \draw[arrow] (cmdvel) -- (gazebo);
+    
+\end{tikzpicture}
+\caption{ROS 2 node architecture showing the data flow from simulation through navigation to control.}
+\label{fig:architecture}
+\end{figure}
+
+\subsubsection{Node Responsibilities}
+
+\begin{itemize}
+    \item \textbf{Gazebo Simulation:} Physics simulation, sensor simulation, robot visualization.
+    
+    \item \textbf{Map Server:} Serves the static occupancy grid map for global planning.
+    
+    \item \textbf{AMCL:} Probabilistic localization using particle filter on laser scans.
+    
+    \item \textbf{Costmap 2D (Local):} Maintains a 5m $\times$ 5m rolling window costmap for obstacle avoidance.
+    
+    \item \textbf{Costmap 2D (Global):} Full map costmap for global path planning.
+    
+    \item \textbf{Planner Server:} Computes global paths using NavFn (Dijkstra-based) planner.
+    
+    \item \textbf{Controller Server:} Executes local path following using DWB or MPPI.
+    
+    \item \textbf{BT Navigator:} Behavior tree-based navigation orchestration.
+\end{itemize}
+
+\subsubsection{Communication Structure}
+
+Table~\ref{tab:topics} lists the key topics used in the system.
+
+\begin{table}[htbp]
+\centering
+\caption{Key ROS 2 Topics}
+\label{tab:topics}
+\begin{tabular}{lll}
+\toprule
+\textbf{Topic} & \textbf{Type} & \textbf{Description} \\
+\midrule
+/scan & sensor\_msgs/LaserScan & LiDAR scan data \\
+/odom & nav\_msgs/Odometry & Wheel odometry \\
+/map & nav\_msgs/OccupancyGrid & Static map \\
+/cmd\_vel & geometry\_msgs/Twist & Velocity commands \\
+/tf & tf2\_msgs/TFMessage & Transform tree \\
+/global\_costmap & nav\_msgs/OccupancyGrid & Global costmap \\
+/local\_costmap & nav\_msgs/OccupancyGrid & Local costmap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Actions and Services}
+
+Navigation goals are sent via ROS 2 actions:
+\begin{itemize}
+    \item \texttt{navigate\_to\_pose}: Single goal navigation
+    \item \texttt{navigate\_through\_poses}: Waypoint following
+    \item \texttt{compute\_path\_to\_pose}: Path planning service
+    \item \texttt{follow\_path}: Path following action
+\end{itemize}
+
+\subsection{Design Rationale}
+\label{subsec:rationale}
+
+\subsubsection{Trade-off: Accuracy vs. Computation}
+
+\textbf{MPPI batch size (1000):} A larger batch size improves trajectory optimization accuracy but increases computational load. We chose 1000 as a balance between:
+\begin{itemize}
+    \item Sufficient sampling density for dynamic obstacle scenarios.
+    \item Maintainable 5 Hz control rate on CPU-only execution.
+\end{itemize}
+
+\textbf{DWB sample counts (20 $\times$ 20):} Linear $\times$ angular velocity sampling provides 400 trajectory candidates, enabling real-time 10 Hz operation while covering the velocity space adequately.
+
+\subsubsection{Trade-off: Simplicity vs. Scalability}
+
+\textbf{DWB Critics:} We use seven critics (PathAlign, GoalAlign, PathDist, GoalDist, BaseObstacle, Oscillation, RotateToGoal) providing interpretable and tunable behavior. Adding more critics is straightforward but increases computation.
+
+\textbf{MPPI Cost Function:} MPPI's cost function can incorporate arbitrary objectives, making it more flexible but potentially harder to tune. We use standard Nav2 costs for fair comparison.
+
+\subsubsection{Trade-off: Reactivity vs. Stability}
+
+\textbf{Controller Frequency:}
+\begin{itemize}
+    \item DWB at 10 Hz: Higher frequency enables more reactive obstacle avoidance.
+    \item MPPI at 5 Hz: Lower frequency due to computational cost, but longer prediction horizon compensates.
+\end{itemize}
+
+\textbf{Simulation Time / Horizon:}
+\begin{itemize}
+    \item DWB: 1.7s simulation time provides sufficient lookahead for obstacle avoidance.
+    \item MPPI: 50 steps $\times$ 0.2s = 10s horizon, enabling longer-term trajectory optimization.
+\end{itemize}

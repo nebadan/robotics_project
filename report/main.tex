@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-This report details the implementation and comparison of two local path planning algorithms, the Timed Elastic Band (TEB) and Model Predictive Path Integral (MPPI), within a ROS 2 simulation environment. An improved simulation world with complex static and dynamic obstacles was developed to evaluate the performance of these algorithms. The TEB algorithm was implemented based on recent literature aimed at optimizing trajectory execution time and safety. We compare the algorithms based on path optimality, execution time, and safety metrics in various challenging scenarios including narrow passages and dynamic obstacle avoidance.
+This report details the implementation and comparison of two local path planning algorithms, the Dynamic Window Approach (DWB) and Model Predictive Path Integral (MPPI), within a ROS 2 Jazzy simulation environment. An improved simulation world with complex static and dynamic obstacles was developed to evaluate the performance of these algorithms. We provide a comprehensive quantitative analysis comparing planning time, path efficiency, motion smoothness, and safety metrics to determine algorithm suitability for autonomous mobile robot navigation in dynamic environments.
 \end{abstract}
 
 \tableofcontents
@@ -31,6 +31,7 @@ This report details the implementation and comparison of two local path planning
 \input{sections/implementation}
 \input{sections/experiments}
 \input{sections/results}
+\input{sections/analysis}
 \input{sections/conclusion}
 
 \bibliographystyle{plain}
