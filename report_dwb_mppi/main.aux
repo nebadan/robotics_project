@@ -2,159 +2,78 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
-\citation{thrun2005probabilistic}
-\citation{li2024iadwa}
-\citation{quinlan1993elastic}
-\citation{fox1997dwa}
-\citation{williams2017mppi}
 \citation{nav2docs}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{4}{section.1}\protected@file@percent }
-\newlabel{sec:introduction}{{1}{4}{Introduction}{section.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Background and Motivation}{4}{subsection.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Local Path Planning Challenges}{4}{subsection.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.3}Approaches to Local Planning}{4}{subsection.1.3}\protected@file@percent }
-\citation{fox1997dwa}
 \citation{williams2017mppi}
-\citation{dergachev2022mppi}
-\citation{fox1997dwa}
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.4}Problem Statement}{5}{subsection.1.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.5}Contributions}{5}{subsection.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {1.6}Report Organization}{5}{subsection.1.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Navigation Algorithms}{5}{section.2}\protected@file@percent }
-\newlabel{sec:algorithms}{{2}{5}{Navigation Algorithms}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Dynamic Window Approach (DWB)}{6}{subsection.2.1}\protected@file@percent }
-\newlabel{subsec:dwb}{{2.1}{6}{Dynamic Window Approach (DWB)}{subsection.2.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.1}Algorithm Overview}{6}{subsubsection.2.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.2}Mathematical Formulation}{6}{subsubsection.2.1.2}\protected@file@percent }
+\citation{he2025iadwa}
 \citation{williams2017mppi}
-\citation{dergachev2022mppi}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.3}Pseudocode}{7}{subsubsection.2.1.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Dynamic Window Approach (DWB) pseudocode}}{7}{figure.caption.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{3}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{3}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Problem Statement}{3}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Navigation Algorithms}{3}{section.2}\protected@file@percent }
+\newlabel{sec:algorithms}{{2}{3}{Navigation Algorithms}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Dynamic Window Approach (DWB)}{3}{subsection.2.1}\protected@file@percent }
+\newlabel{subsec:dwb}{{2.1}{3}{Dynamic Window Approach (DWB)}{subsection.2.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces DWB Controller Parameters}}{4}{table.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{alg:dwb}{{1}{7}{Dynamic Window Approach (DWB) pseudocode}{figure.caption.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.1.4}Key Parameters}{7}{subsubsection.2.1.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces DWB Controller Parameters}}{7}{table.caption.3}\protected@file@percent }
-\newlabel{tab:dwb_params}{{1}{7}{DWB Controller Parameters}{table.caption.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Model Predictive Path Integral (MPPI)}{7}{subsection.2.2}\protected@file@percent }
-\newlabel{subsec:mppi}{{2.2}{7}{Model Predictive Path Integral (MPPI)}{subsection.2.2}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.1}Algorithm Overview}{7}{subsubsection.2.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.2}Mathematical Formulation}{8}{subsubsection.2.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.3}Pseudocode}{8}{subsubsection.2.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Model Predictive Path Integral (MPPI) pseudocode}}{8}{figure.caption.4}\protected@file@percent }
-\newlabel{alg:mppi}{{2}{8}{Model Predictive Path Integral (MPPI) pseudocode}{figure.caption.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.2.4}Key Parameters}{8}{subsubsection.2.2.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces MPPI Controller Parameters}}{9}{table.caption.5}\protected@file@percent }
-\newlabel{tab:mppi_params}{{2}{9}{MPPI Controller Parameters}{table.caption.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Implementation Details}{9}{subsection.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.1}System Flow Diagram}{9}{subsubsection.2.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Navigation system flow diagram showing the integration of DWB and MPPI controllers within the Nav2 framework.}}{9}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:nav_flow}{{3}{9}{Navigation system flow diagram showing the integration of DWB and MPPI controllers within the Nav2 framework}{figure.caption.6}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.2}Comparison of Approaches}{9}{subsubsection.2.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Theoretical Comparison of DWB and MPPI}}{10}{table.caption.7}\protected@file@percent }
-\newlabel{tab:algo_comparison}{{3}{10}{Theoretical Comparison of DWB and MPPI}{table.caption.7}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Design Choices}{10}{section.3}\protected@file@percent }
-\newlabel{sec:design}{{3}{10}{Design Choices}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Robot Model}{10}{subsection.3.1}\protected@file@percent }
-\newlabel{subsec:robot}{{3.1}{10}{Robot Model}{subsection.3.1}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.1}Robot Type and Configuration}{10}{subsubsection.3.1.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Robot Physical Specifications}}{10}{table.caption.8}\protected@file@percent }
-\newlabel{tab:robot_specs}{{4}{10}{Robot Physical Specifications}{table.caption.8}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.2}Kinematic Model}{10}{subsubsection.3.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.1.3}Key Assumptions}{11}{subsubsection.3.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Sensors}{11}{subsection.3.2}\protected@file@percent }
-\newlabel{subsec:sensors}{{3.2}{11}{Sensors}{subsection.3.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Sensor Configuration}}{11}{table.caption.9}\protected@file@percent }
-\newlabel{tab:sensors}{{5}{11}{Sensor Configuration}{table.caption.9}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.1}LiDAR (Primary Sensor)}{11}{subsubsection.3.2.1}\protected@file@percent }
+\newlabel{tab:dwb_params}{{1}{4}{DWB Controller Parameters}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Model Predictive Path Integral (MPPI)}{4}{subsection.2.2}\protected@file@percent }
+\newlabel{subsec:mppi}{{2.2}{4}{Model Predictive Path Integral (MPPI)}{subsection.2.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces MPPI Controller Parameters}}{4}{table.caption.2}\protected@file@percent }
+\newlabel{tab:mppi_params}{{2}{4}{MPPI Controller Parameters}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Algorithm Comparison}{4}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Design Choices}{4}{section.3}\protected@file@percent }
+\newlabel{sec:design}{{3}{4}{Design Choices}{section.3}{}}
 \citation{nav2docs}
-\citation{macenski2023nav2}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.2.2}Wheel Odometry}{12}{subsubsection.3.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}ROS 2 Architecture}{12}{subsection.3.3}\protected@file@percent }
-\newlabel{subsec:ros2}{{3.3}{12}{ROS 2 Architecture}{subsection.3.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.1}Overall System Architecture}{12}{subsubsection.3.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces ROS 2 node architecture showing the data flow from simulation through navigation to control.}}{12}{figure.caption.10}\protected@file@percent }
-\newlabel{fig:architecture}{{4}{12}{ROS 2 node architecture showing the data flow from simulation through navigation to control}{figure.caption.10}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.2}Node Responsibilities}{13}{subsubsection.3.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.3}Communication Structure}{13}{subsubsection.3.3.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Key ROS 2 Topics}}{13}{table.caption.11}\protected@file@percent }
-\newlabel{tab:topics}{{6}{13}{Key ROS 2 Topics}{table.caption.11}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.3.4}Actions and Services}{13}{subsubsection.3.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Design Rationale}{14}{subsection.3.4}\protected@file@percent }
-\newlabel{subsec:rationale}{{3.4}{14}{Design Rationale}{subsection.3.4}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}Trade-off: Accuracy vs. Computation}{14}{subsubsection.3.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}Trade-off: Simplicity vs. Scalability}{14}{subsubsection.3.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}Trade-off: Reactivity vs. Stability}{14}{subsubsection.3.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Performance Analysis}{14}{section.4}\protected@file@percent }
-\newlabel{sec:performance}{{4}{14}{Performance Analysis}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluation Metrics}{14}{subsection.4.1}\protected@file@percent }
-\newlabel{subsec:metrics}{{4.1}{14}{Evaluation Metrics}{subsection.4.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Setup}{15}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Environment}{15}{subsubsection.4.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.2}Trial Configuration}{15}{subsubsection.4.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quantitative Results}{15}{subsection.4.3}\protected@file@percent }
-\newlabel{subsec:quantitative}{{4.3}{15}{Quantitative Results}{subsection.4.3}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Computational Efficiency Analysis}{15}{subsubsection.4.3.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Performance Comparison: MPPI vs DWB}}{16}{table.caption.12}\protected@file@percent }
-\newlabel{tab:performance_comparison}{{7}{16}{Performance Comparison: MPPI vs DWB}{table.caption.12}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Navigation Efficiency Analysis}{16}{subsubsection.4.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}Motion Smoothness}{16}{subsubsection.4.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.4}Safety Performance}{16}{subsubsection.4.3.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Performance metrics comparison: MPPI vs DWB. Green-outlined bars indicate the better-performing algorithm for each metric.}}{17}{figure.caption.13}\protected@file@percent }
-\newlabel{fig:metrics}{{5}{17}{Performance metrics comparison: MPPI vs DWB. Green-outlined bars indicate the better-performing algorithm for each metric}{figure.caption.13}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Linear velocity profiles over time for MPPI (top) and DWB (bottom) controllers during navigation.}}{17}{figure.caption.14}\protected@file@percent }
-\newlabel{fig:velocity}{{6}{17}{Linear velocity profiles over time for MPPI (top) and DWB (bottom) controllers during navigation}{figure.caption.14}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Angular velocity profiles showing the rotational behavior of each controller during navigation.}}{18}{figure.caption.15}\protected@file@percent }
-\newlabel{fig:angular_velocity}{{7}{18}{Angular velocity profiles showing the rotational behavior of each controller during navigation}{figure.caption.15}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces 2D trajectory comparison showing the paths taken by MPPI and DWB controllers from start to goal.}}{18}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:trajectory}{{8}{18}{2D trajectory comparison showing the paths taken by MPPI and DWB controllers from start to goal}{figure.caption.16}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Minimum distance to obstacles over time, demonstrating the safety margins maintained by both algorithms.}}{19}{figure.caption.17}\protected@file@percent }
-\newlabel{fig:obstacle_distance}{{9}{19}{Minimum distance to obstacles over time, demonstrating the safety margins maintained by both algorithms}{figure.caption.17}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Visualization of Results}{19}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Qualitative Analysis}{19}{subsection.4.5}\protected@file@percent }
-\newlabel{subsec:qualitative}{{4.5}{19}{Qualitative Analysis}{subsection.4.5}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.1}Robot Behavior in Dynamic Environments}{19}{subsubsection.4.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.2}Path Smoothness Observations}{19}{subsubsection.4.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.5.3}Recovery Behavior}{20}{subsubsection.4.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Discussion}{20}{subsection.4.6}\protected@file@percent }
-\newlabel{subsec:discussion}{{4.6}{20}{Discussion}{subsection.4.6}{}}
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.1}Interpretation of Results}{20}{subsubsection.4.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.2}When to Choose DWB}{20}{subsubsection.4.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.3}When to Choose MPPI}{20}{subsubsection.4.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.4}Limitations of This Study}{21}{subsubsection.4.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.5}Summary Rating}{21}{subsubsection.4.6.5}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Algorithm Comparison Summary}}{21}{table.caption.18}\protected@file@percent }
-\newlabel{tab:summary_rating}{{8}{21}{Algorithm Comparison Summary}{table.caption.18}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Challenges and Lessons Learned}{21}{section.5}\protected@file@percent }
-\newlabel{sec:challenges}{{5}{21}{Challenges and Lessons Learned}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Technical Challenges}{21}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Algorithm Integration}{21}{subsubsection.5.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}TEB Algorithm Unavailability}{22}{subsubsection.5.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Map Synchronization}{22}{subsubsection.5.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.4}Metrics Logging Reliability}{22}{subsubsection.5.1.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.5}CPU Sampling Dependencies}{22}{subsubsection.5.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Lessons Learned}{22}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}Algorithm Selection}{22}{subsubsection.5.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}System Design}{23}{subsubsection.5.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}Evaluation Methodology}{23}{subsubsection.5.2.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Future Improvements}{23}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}Algorithm Enhancements}{23}{subsubsection.5.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}Evaluation Extensions}{23}{subsubsection.5.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.3}System Improvements}{24}{subsubsection.5.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{24}{section.6}\protected@file@percent }
-\newlabel{sec:conclusion}{{6}{24}{Conclusion}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Summary of Findings}{24}{subsection.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Algorithm Recommendations}{24}{subsection.6.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Theoretical Comparison of DWB and MPPI}}{5}{table.caption.3}\protected@file@percent }
+\newlabel{tab:algo_comparison}{{3}{5}{Theoretical Comparison of DWB and MPPI}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Robot Model}{5}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Robot Physical Specifications}}{5}{table.caption.4}\protected@file@percent }
+\newlabel{tab:robot_specs}{{4}{5}{Robot Physical Specifications}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Sensor Configuration}{5}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}ROS 2 Architecture}{5}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Design Rationale and Trade-offs}{6}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.1}Accuracy vs. Computation}{6}{subsubsection.3.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.2}Reactivity vs. Stability}{6}{subsubsection.3.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {3.4.3}Simplicity vs. Flexibility}{6}{subsubsection.3.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Performance Analysis}{6}{section.4}\protected@file@percent }
+\newlabel{sec:performance}{{4}{6}{Performance Analysis}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluation Metrics}{7}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Experimental Setup}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quantitative Results}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Performance Comparison: MPPI vs DWB}}{7}{table.caption.5}\protected@file@percent }
+\newlabel{tab:performance_comparison}{{5}{7}{Performance Comparison: MPPI vs DWB}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.1}Computational Efficiency}{7}{subsubsection.4.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.2}Navigation Efficiency}{8}{subsubsection.4.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.3.3}Safety Performance}{8}{subsubsection.4.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Visualization of Results}{8}{subsection.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Performance metrics comparison: MPPI vs DWB.}}{8}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:metrics}{{1}{8}{Performance metrics comparison: MPPI vs DWB}{figure.caption.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 2D trajectory comparison showing paths taken by MPPI and DWB controllers.}}{9}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:trajectory}{{2}{9}{2D trajectory comparison showing paths taken by MPPI and DWB controllers}{figure.caption.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Linear velocity profiles over time for MPPI (top) and DWB (bottom) controllers during navigation.}}{9}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:velocity}{{3}{9}{Linear velocity profiles over time for MPPI (top) and DWB (bottom) controllers during navigation}{figure.caption.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Angular velocity profiles showing the rotational behavior of each controller during navigation.}}{10}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:angular_velocity}{{4}{10}{Angular velocity profiles showing the rotational behavior of each controller during navigation}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Qualitative Analysis}{10}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Discussion}{10}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.1}Interpretation of Results}{10}{subsubsection.4.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.2}When to Choose Each Algorithm}{11}{subsubsection.4.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.6.3}Summary Rating}{11}{subsubsection.4.6.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Algorithm Comparison Summary}}{11}{table.caption.10}\protected@file@percent }
+\newlabel{tab:summary_rating}{{6}{11}{Algorithm Comparison Summary}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Challenges and Lessons Learned}{11}{section.5}\protected@file@percent }
+\newlabel{sec:challenges}{{5}{11}{Challenges and Lessons Learned}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Technical Challenges}{11}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Lessons Learned}{12}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Future Improvements}{12}{subsection.5.3}\protected@file@percent }
 \bibstyle{ieeetr}
 \bibdata{bibliography}
-\bibcite{thrun2005probabilistic}{1}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Contributions}{25}{subsection.6.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Future Work}{25}{subsection.6.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Closing Remarks}{25}{subsection.6.5}\protected@file@percent }
-\bibcite{li2024iadwa}{2}
-\bibcite{quinlan1993elastic}{3}
-\bibcite{fox1997dwa}{4}
-\bibcite{williams2017mppi}{5}
-\bibcite{nav2docs}{6}
-\bibcite{dergachev2022mppi}{7}
-\bibcite{macenski2023nav2}{8}
-\gdef \@abspage@last{26}
+\bibcite{nav2docs}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{13}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{13}{Conclusion}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Summary of Findings}{13}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Recommendations}{13}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Closing Remarks}{13}{subsection.6.3}\protected@file@percent }
+\bibcite{williams2017mppi}{2}
+\bibcite{he2025iadwa}{3}
+\gdef \@abspage@last{14}

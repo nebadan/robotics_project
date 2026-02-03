@@ -1,53 +1,28 @@
 \section{Performance Analysis}
 \label{sec:performance}
 
-This section presents the experimental evaluation comparing DWB and MPPI navigation algorithms. We define the evaluation metrics, present quantitative results, provide qualitative analysis of robot behavior, and discuss the implications of our findings.
+This section presents the experimental evaluation comparing DWB and MPPI navigation algorithms.
 
 \subsection{Evaluation Metrics}
-\label{subsec:metrics}
 
-We evaluate the algorithms using six key metrics that capture different aspects of navigation performance:
+We evaluate the algorithms using six key metrics:
 
 \begin{enumerate}
-    \item \textbf{Planning Time (ms):} The computational time required for the controller to generate a velocity command. Lower values indicate better computational efficiency.
-    
-    \item \textbf{Time to Goal (s):} The total time from navigation start to goal arrival. This measures overall navigation efficiency.
-    
-    \item \textbf{Total Path Length (m):} The cumulative distance traveled by the robot. Lower values indicate more direct paths.
-    
-    \item \textbf{Angular Jitter (rad):} The cumulative absolute angular velocity changes, measuring path smoothness. Lower values indicate smoother motion.
-    
-    \item \textbf{Minimum Obstacle Distance (m):} The closest approach to any obstacle during navigation. Higher values indicate safer operation.
-    
-    \item \textbf{CPU Usage (\%):} Average and maximum CPU utilization during navigation. Lower values indicate better resource efficiency.
+    \item \textbf{Planning Time (ms):} Computational time to generate a velocity command.
+    \item \textbf{Time to Goal (s):} Total navigation time from start to goal.
+    \item \textbf{Total Path Length (m):} Cumulative distance traveled.
+    \item \textbf{Angular Jitter (rad):} Cumulative angular velocity changes (path smoothness).
+    \item \textbf{Minimum Obstacle Distance (m):} Closest approach to any obstacle.
+    \item \textbf{CPU Usage (\%):} Average and maximum CPU utilization.
 \end{enumerate}
 
 \subsection{Experimental Setup}
 
-\subsubsection{Environment}
-
-The experiments were conducted in a simulated 16m $\times$ 16m environment with:
-\begin{itemize}
-    \item Static walls forming an enclosed area
-    \item Dynamic pedestrian-like obstacles moving within the space
-    \item Start position at the origin (0, 0)
-    \item Goal positions at various locations within the environment
-\end{itemize}
-
-\subsubsection{Trial Configuration}
-
-Each algorithm was tested under identical conditions:
-\begin{itemize}
-    \item Same initial robot pose and goal location
-    \item Identical obstacle configurations
-    \item Same sensor noise characteristics
-    \item Consistent costmap parameters
-\end{itemize}
+Experiments were conducted in a simulated 16m $\times$ 16m environment with static walls and dynamic pedestrian-like obstacles. Each algorithm was tested under identical conditions with the same initial pose, goal location, and obstacle configurations.
 
 \subsection{Quantitative Results}
-\label{subsec:quantitative}
 
-Table~\ref{tab:performance_comparison} summarizes the key performance metrics collected during the benchmark trials.
+Table~\ref{tab:performance_comparison} summarizes the key performance metrics.
 
 \begin{table}[htbp]
 \centering
@@ -62,181 +37,110 @@ Time to Goal (s) & 106.10 & 59.35 & \textbf{DWB} \\
 Total Path Length (m) & 5365.95 & 3380.86 & \textbf{DWB} \\
 Angular Jitter (rad) & 12.52 & 11.86 & \textbf{DWB} \\
 Avg CPU Usage (\%) & 46.64 & 45.91 & \textbf{DWB} \\
-Max CPU Usage (\%) & 58.10 & 56.40 & \textbf{DWB} \\
 Min Obstacle Distance (m) & 0.1202 & 0.1201 & \textbf{MPPI} \\
 Navigation Success & True & True & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsubsection{Computational Efficiency Analysis}
+\subsubsection{Computational Efficiency}
 
-The most significant difference between the algorithms is in planning time:
-
+DWB demonstrates significantly better computational performance:
 \begin{itemize}
-    \item \textbf{DWB:} Average planning time of \textbf{90.95 ms} per cycle
-    \item \textbf{MPPI:} Average planning time of \textbf{1027.51 ms} per cycle
-    \item \textbf{Speedup:} DWB is approximately \textbf{11.3$\times$ faster} than MPPI
+    \item \textbf{DWB:} 90.95 ms average planning time
+    \item \textbf{MPPI:} 1027.51 ms average planning time
+    \item \textbf{Speedup:} DWB is \textbf{11.3$\times$ faster} than MPPI
 \end{itemize}
 
-This difference stems from the fundamental algorithmic approaches:
-\begin{itemize}
-    \item DWB evaluates 400 trajectory candidates (20 $\times$ 20 velocity samples) with simple scoring functions.
-    \item MPPI samples 1000 trajectories, each with 50 time steps, requiring significantly more computation.
-\end{itemize}
+This difference stems from DWB evaluating 400 trajectory candidates with simple scoring functions, while MPPI samples 1000 trajectories with 50 time steps each.
 
-\subsubsection{Navigation Efficiency Analysis}
+\subsubsection{Navigation Efficiency}
 
 DWB demonstrated superior navigation efficiency:
 \begin{itemize}
-    \item \textbf{Time to Goal:} DWB reached the goal in 59.35 seconds, 44\% faster than MPPI (106.10 seconds).
-    \item \textbf{Path Length:} DWB traveled 3380.86 m compared to MPPI's 5365.95 m, indicating more direct path execution.
-\end{itemize}
-
-\subsubsection{Motion Smoothness}
-
-Angular jitter measurements show:
-\begin{itemize}
-    \item \textbf{DWB:} 11.86 rad total angular jitter
-    \item \textbf{MPPI:} 12.52 rad total angular jitter
-    \item \textbf{Improvement:} DWB provides approximately 5\% smoother motion
+    \item DWB reached the goal in 59.35 seconds, \textbf{44\% faster} than MPPI (106.10 seconds).
+    \item DWB traveled 3380.86 m compared to MPPI's 5365.95 m, indicating more direct path execution.
 \end{itemize}
 
 \subsubsection{Safety Performance}
 
-Both algorithms maintained similar safety margins:
-\begin{itemize}
-    \item \textbf{MPPI:} Minimum obstacle distance of 0.1202 m
-    \item \textbf{DWB:} Minimum obstacle distance of 0.1201 m
-    \item Both algorithms successfully avoided collisions with 100\% success rate
-\end{itemize}
+Both algorithms maintained equivalent safety margins with minimum obstacle distances of approximately 0.12 m and 100\% collision-free navigation success.
 
 \subsection{Visualization of Results}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/metrics_comparison.pdf}
-    \caption{Performance metrics comparison: MPPI vs DWB. Green-outlined bars indicate the better-performing algorithm for each metric.}
+    \caption{Performance metrics comparison: MPPI vs DWB.}
     \label{fig:metrics}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/velocity_profiles.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/trajectory_comparison.pdf}
+    \caption{2D trajectory comparison showing paths taken by MPPI and DWB controllers.}
+    \label{fig:trajectory}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/velocity_profiles.pdf}
     \caption{Linear velocity profiles over time for MPPI (top) and DWB (bottom) controllers during navigation.}
     \label{fig:velocity}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\textwidth]{figures/angular_velocity.pdf}
+    \includegraphics[width=0.8\textwidth]{figures/angular_velocity.pdf}
     \caption{Angular velocity profiles showing the rotational behavior of each controller during navigation.}
     \label{fig:angular_velocity}
 \end{figure}
 
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.8\textwidth]{figures/trajectory_comparison.pdf}
-    \caption{2D trajectory comparison showing the paths taken by MPPI and DWB controllers from start to goal.}
-    \label{fig:trajectory}
-\end{figure}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{figures/obstacle_distance.pdf}
-    \caption{Minimum distance to obstacles over time, demonstrating the safety margins maintained by both algorithms.}
-    \label{fig:obstacle_distance}
-\end{figure}
-
 \subsection{Qualitative Analysis}
-\label{subsec:qualitative}
-
-\subsubsection{Robot Behavior in Dynamic Environments}
 
 \textbf{DWB Behavior:}
 \begin{itemize}
-    \item Exhibits reactive obstacle avoidance with quick velocity adjustments.
-    \item Tends to slow down and wait when obstacles are directly ahead.
-    \item Recovery from stuck situations relies on oscillation detection and backup behaviors.
-    \item Smooth transitions between different trajectory segments.
+    \item Reactive obstacle avoidance with quick velocity adjustments.
+    \item Smooth transitions between trajectory segments.
+    \item Relies on oscillation detection for recovery behaviors.
 \end{itemize}
 
 \textbf{MPPI Behavior:}
 \begin{itemize}
-    \item Shows more deliberate planning with longer-horizon consideration.
-    \item May exhibit minor oscillations due to stochastic sampling nature.
+    \item More deliberate planning with longer-horizon consideration.
     \item Better at finding alternative routes when primary path is blocked.
-    \item Velocity commands can be more variable due to trajectory re-sampling.
-\end{itemize}
-
-\subsubsection{Path Smoothness Observations}
-
-Visual inspection of the velocity profiles (Figure~\ref{fig:velocity}) reveals:
-\begin{itemize}
-    \item DWB produces more consistent velocity patterns with smoother transitions.
-    \item MPPI shows higher-frequency velocity variations, particularly during obstacle avoidance maneuvers.
-    \item Both algorithms exhibit periods of near-zero velocity during localization initialization.
-\end{itemize}
-
-\subsubsection{Recovery Behavior}
-
-When the robot encounters challenging situations:
-\begin{itemize}
-    \item \textbf{DWB:} Relies on oscillation detection to trigger recovery behaviors (spin, backup).
-    \item \textbf{MPPI:} Natural exploration through stochastic sampling can help escape local minima.
+    \item Minor oscillations possible due to stochastic sampling.
 \end{itemize}
 
 \subsection{Discussion}
-\label{subsec:discussion}
 
 \subsubsection{Interpretation of Results}
 
-The experimental results clearly favor DWB for this evaluation scenario. Key insights include:
-
 \begin{enumerate}
-    \item \textbf{Computational Advantage:} DWB's 11$\times$ faster planning time enables higher control frequencies, contributing to more responsive navigation.
+    \item \textbf{Computational Advantage:} DWB's 11$\times$ faster planning enables higher control frequencies and more responsive navigation.
     
-    \item \textbf{Efficiency Gains:} The 44\% reduction in time-to-goal suggests that DWB's simpler optimization approach is effective for moderately complex environments.
+    \item \textbf{Efficiency Gains:} The 44\% reduction in time-to-goal suggests DWB's simpler approach is effective for moderately complex environments.
     
-    \item \textbf{Equivalent Safety:} Both algorithms maintain similar safety margins, indicating that DWB's computational efficiency does not come at the cost of safety.
-    
-    \item \textbf{Resource Efficiency:} Lower CPU usage with DWB translates to potential battery life improvements for mobile platforms.
+    \item \textbf{Equivalent Safety:} Both algorithms maintain similar safety margins, indicating DWB's efficiency does not compromise safety.
 \end{enumerate}
 
-\subsubsection{When to Choose DWB}
+\subsubsection{When to Choose Each Algorithm}
 
-Based on our analysis, DWB is preferable when:
-\begin{enumerate}
-    \item Computational resources are limited (embedded systems, battery-powered robots).
-    \item Real-time performance is critical (high-speed navigation, crowded environments).
-    \item The environment is moderately complex with predictable obstacle patterns.
-    \item Simple, interpretable tuning is desired through critic weights.
-\end{enumerate}
-
-\subsubsection{When to Choose MPPI}
-
-Despite the results favoring DWB, MPPI may be advantageous when:
-\begin{enumerate}
-    \item GPU acceleration is available (can parallelize trajectory rollouts).
-    \item Complex, non-convex cost functions are required.
-    \item Highly dynamic environments with unpredictable obstacles.
-    \item Learning-based cost functions need to be incorporated.
-    \item Longer planning horizons are beneficial for trajectory optimization.
-\end{enumerate}
-
-\subsubsection{Limitations of This Study}
-
-Several factors should be considered when interpreting these results:
+\textbf{Choose DWB when:}
 \begin{itemize}
-    \item Single environment testing may not capture full performance variability.
-    \item Parameter tuning significantly affects outcomes; different tuning could yield different results.
-    \item MPPI was run on CPU only; GPU acceleration could dramatically change computational metrics.
-    \item More complex scenarios (narrow passages, highly dynamic obstacles) would provide additional insights.
+    \item Computational resources are limited (embedded systems, battery-powered robots).
+    \item Real-time performance is critical.
+    \item The environment is moderately complex.
+\end{itemize}
+
+\textbf{Choose MPPI when:}
+\begin{itemize}
+    \item GPU acceleration is available.
+    \item Complex, non-convex cost functions are required.
+    \item Highly dynamic environments need sophisticated trajectory optimization.
 \end{itemize}
 
 \subsubsection{Summary Rating}
-
-Table~\ref{tab:summary_rating} provides an overall rating summary for both algorithms.
 
 \begin{table}[htbp]
 \centering
@@ -250,7 +154,6 @@ Computational Speed & $\bigstar$ & $\bigstar\bigstar\bigstar\bigstar\bigstar$ \\
 Path Efficiency & $\bigstar\bigstar$ & $\bigstar\bigstar\bigstar\bigstar$ \\
 Motion Smoothness & $\bigstar\bigstar\bigstar$ & $\bigstar\bigstar\bigstar\bigstar$ \\
 Safety Performance & $\bigstar\bigstar\bigstar\bigstar$ & $\bigstar\bigstar\bigstar\bigstar$ \\
-Energy Efficiency & $\bigstar\bigstar\bigstar$ & $\bigstar\bigstar\bigstar\bigstar$ \\
 Flexibility & $\bigstar\bigstar\bigstar\bigstar$ & $\bigstar\bigstar\bigstar$ \\
 \bottomrule
 \end{tabular}

@@ -1,72 +1,26 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-This report presented a comprehensive comparative analysis of the Dynamic Window Approach (DWB) and Model Predictive Path Integral (MPPI) local path planning algorithms for autonomous mobile robot navigation in dynamic environments.
+This report presented a comparative analysis of DWB and MPPI local path planning algorithms for autonomous mobile robot navigation in dynamic environments.
 
 \subsection{Summary of Findings}
 
-Our experimental evaluation revealed several key findings:
-
 \begin{enumerate}
-    \item \textbf{Computational Efficiency:} DWB demonstrated a significant advantage with planning times 11.3$\times$ faster than MPPI (90.95 ms vs. 1027.51 ms). This enables higher control frequencies and more responsive obstacle avoidance.
+    \item \textbf{Computational Efficiency:} DWB demonstrated planning times 11.3$\times$ faster than MPPI (90.95 ms vs. 1027.51 ms), enabling higher control frequencies.
     
-    \item \textbf{Navigation Efficiency:} DWB achieved 44\% faster goal completion times (59.35 s vs. 106.10 s) with shorter overall path lengths, indicating more efficient trajectory execution.
+    \item \textbf{Navigation Efficiency:} DWB achieved 44\% faster goal completion times (59.35 s vs. 106.10 s) with shorter path lengths.
     
-    \item \textbf{Motion Smoothness:} DWB produced slightly smoother motion profiles with approximately 5\% lower angular jitter compared to MPPI.
+    \item \textbf{Safety Performance:} Both algorithms maintained equivalent safety margins (~0.12 m minimum obstacle distance) with 100\% collision-free success.
     
-    \item \textbf{Safety Performance:} Both algorithms maintained equivalent safety margins with minimum obstacle distances of approximately 0.12 m, achieving 100\% collision-free navigation success.
-    
-    \item \textbf{Resource Utilization:} DWB showed marginally lower CPU usage (45.91\% vs. 46.64\% average), translating to potential energy savings for battery-powered platforms.
+    \item \textbf{Resource Utilization:} DWB showed marginally lower CPU usage, beneficial for battery-powered platforms.
 \end{enumerate}
 
-\subsection{Algorithm Recommendations}
+\subsection{Recommendations}
 
-Based on our analysis, we provide the following recommendations:
+\textbf{Choose DWB for:} Resource-constrained platforms, real-time responsiveness requirements, moderate complexity environments, and when simple tuning is preferred.
 
-\textbf{Choose DWB when:}
-\begin{itemize}
-    \item Operating on resource-constrained platforms.
-    \item Real-time responsiveness is critical.
-    \item The environment has moderate complexity.
-    \item Simple, interpretable parameter tuning is preferred.
-\end{itemize}
-
-\textbf{Choose MPPI when:}
-\begin{itemize}
-    \item GPU acceleration is available.
-    \item Complex, learned cost functions are needed.
-    \item Highly dynamic environments require sophisticated trajectory optimization.
-    \item Longer planning horizons benefit the navigation task.
-\end{itemize}
-
-\subsection{Contributions}
-
-This project made the following contributions:
-
-\begin{enumerate}
-    \item Detailed documentation of DWB and MPPI implementations within the ROS 2 Nav2 framework, including pseudocode and parameter specifications.
-    
-    \item Comprehensive system design documentation covering robot kinematics, sensor configurations, and ROS 2 architecture.
-    
-    \item Quantitative performance comparison using six evaluation metrics with supporting visualizations.
-    
-    \item Qualitative behavioral analysis highlighting algorithmic characteristics in dynamic environments.
-    
-    \item Practical insights from implementation challenges and solutions.
-\end{enumerate}
-
-\subsection{Future Work}
-
-Future research directions include:
-\begin{itemize}
-    \item GPU-accelerated MPPI implementation for fair computational comparison.
-    \item Integration of learning-based components for adaptive navigation.
-    \item Evaluation in more challenging environments with higher dynamic complexity.
-    \item Real-world validation on physical robot platforms.
-\end{itemize}
+\textbf{Choose MPPI for:} GPU-accelerated systems, complex learned cost functions, and highly dynamic environments requiring sophisticated trajectory optimization.
 
 \subsection{Closing Remarks}
 
-This study demonstrates that for many practical mobile robot applications, the Dynamic Window Approach provides an excellent balance of performance, efficiency, and simplicity. While MPPI offers theoretical advantages in trajectory optimization and flexibility, the computational overhead limits its applicability in CPU-constrained scenarios. As GPU acceleration becomes more accessible in robotic platforms, MPPI may become increasingly competitive.
-
-The choice between these algorithms should be guided by specific application requirements, available computational resources, and environmental complexity. Both algorithms have proven capable of safe, effective navigation in dynamic environments when properly configured.
+For many practical mobile robot applications, DWB provides an excellent balance of performance, efficiency, and simplicity. While MPPI offers theoretical advantages in trajectory optimization flexibility, the computational overhead limits its applicability in CPU-constrained scenarios. As GPU acceleration becomes more accessible, MPPI may become increasingly competitive. The choice between algorithms should be guided by specific application requirements, available computational resources, and environmental complexity.

@@ -1,125 +1,36 @@
 \section{Challenges and Lessons Learned}
 \label{sec:challenges}
 
-This section discusses the technical challenges encountered during the project, lessons learned from the implementation, and recommendations for future improvements.
-
 \subsection{Technical Challenges}
 
-\subsubsection{Algorithm Integration}
+\textbf{Algorithm Integration:} Integrating both DWB and MPPI controllers in a switchable manner required separate configuration files (\texttt{nav2\_params.yaml} for MPPI and \texttt{nav2\_params\_dwb.yaml} for DWB) with conditional loading based on launch arguments.
 
-\textbf{Challenge:} Integrating both DWB and MPPI controllers in a switchable manner within the Nav2 framework required careful parameter management.
+\textbf{TEB Unavailability:} The original plan included comparison with the Timed Elastic Band (TEB) algorithm, but TEB is not available in ROS 2 Jazzy. We pivoted to using DWB as the comparison algorithm.
 
-\textbf{Solution:} We created separate configuration files (\texttt{nav2\_params.yaml} for MPPI and \texttt{nav2\_params\_dwb.yaml} for DWB) and modified the launch file to conditionally load the appropriate parameters based on a launch argument:
-\begin{lstlisting}[language=Python]
-params_file = OpaqueFunction(function=select_params_file)
-# Loads MPPI or DWB config based on 'algorithm' argument
-\end{lstlisting}
-
-\subsubsection{TEB Algorithm Unavailability}
-
-\textbf{Challenge:} The original project plan included comparison with the Timed Elastic Band (TEB) algorithm. However, TEB is not available in the ROS 2 Jazzy repositories.
-
-\textbf{Solution:} We pivoted to using DWB as the comparison algorithm, which is well-established and provides a meaningful comparison with MPPI as an optimization-based local planner.
-
-\textbf{Lesson:} Always verify package availability for the target ROS 2 distribution before finalizing algorithm selection.
-
-\subsubsection{Map Synchronization}
-
-\textbf{Challenge:} Initial experiments showed discrepancies between the Gazebo simulation world and the navigation stack's map, causing path planning issues.
-
-\textbf{Solution:} We developed a Python script (\texttt{generate\_map.py}) to dynamically generate a PGM occupancy grid map that accurately reflects the Gazebo world dimensions:
-\begin{itemize}
-    \item World size: 16m $\times$ 16m
-    \item Origin: (-8, -8)
-    \item Resolution: 0.05 m/pixel
-\end{itemize}
-
-\subsubsection{Metrics Logging Reliability}
-
-\textbf{Challenge:} The metrics logger node initially failed to save data when run via \texttt{ros2 run} due to path resolution issues with \texttt{\_\_file\_\_}.
-
-\textbf{Solution:} Modified the logger to use an absolute path based on the user's home directory:
-\begin{lstlisting}[language=Python]
-default_log_dir = os.path.expanduser(
-    '~/robotics_project/dynamic_path_planning/log/'
-)
-\end{lstlisting}
-
-\subsubsection{CPU Sampling Dependencies}
-
-\textbf{Challenge:} The \texttt{psutil} library for CPU monitoring was not always available, causing the metrics logger to crash.
-
-\textbf{Solution:} Added availability checking and graceful degradation:
-\begin{lstlisting}[language=Python]
-try:
-    import psutil
-    PSUTIL_AVAILABLE = True
-except ImportError:
-    PSUTIL_AVAILABLE = False
-\end{lstlisting}
+\textbf{Map Synchronization:} Initial experiments showed discrepancies between Gazebo simulation and the navigation map. A Python script was developed to generate a PGM occupancy grid that accurately reflects the Gazebo world dimensions (16m $\times$ 16m, resolution 0.05 m/pixel).
 
 \subsection{Lessons Learned}
 
-\subsubsection{Algorithm Selection}
+\textbf{Algorithm Selection:}
+\begin{itemize}
+    \item Match algorithm complexity to task requirements—DWB's simpler approach proved more effective for our moderately complex environment.
+    \item Consider computational constraints early when selecting algorithms.
+    \item Parameter tuning significantly affects outcomes; systematic tuning procedures are essential.
+\end{itemize}
 
-\begin{enumerate}
-    \item \textbf{Match algorithm complexity to task requirements:} For our moderately complex environment, DWB's simpler approach proved more effective than MPPI's sophisticated trajectory optimization.
-    
-    \item \textbf{Consider computational constraints early:} Algorithm selection should account for the target hardware's computational capabilities from the project outset.
-    
-    \item \textbf{Parameter tuning is critical:} Both algorithms are sensitive to parameter choices. Systematic tuning procedures should be established.
-\end{enumerate}
-
-\subsubsection{System Design}
-
-\begin{enumerate}
-    \item \textbf{Modular configuration:} Separating algorithm configurations into distinct files simplifies switching and comparison.
-    
-    \item \textbf{Comprehensive logging:} Time-series data collection enables detailed post-hoc analysis of robot behavior.
-    
-    \item \textbf{Simulation fidelity:} Ensuring consistency between simulation and navigation perception is crucial for meaningful results.
-\end{enumerate}
-
-\subsubsection{Evaluation Methodology}
-
-\begin{enumerate}
-    \item \textbf{Multiple metrics matter:} Single metrics can be misleading; comprehensive evaluation across multiple dimensions provides better understanding.
-    
-    \item \textbf{Qualitative observations complement quantitative data:} Understanding robot behavior requires both numerical analysis and visual inspection.
-    
-    \item \textbf{Reproducibility is essential:} Documenting exact configurations and procedures enables result verification.
-\end{enumerate}
+\textbf{System Design:}
+\begin{itemize}
+    \item Modular configuration with separate files simplifies algorithm switching.
+    \item Comprehensive time-series logging enables detailed post-hoc analysis.
+    \item Simulation fidelity between Gazebo and navigation perception is crucial for valid results.
+\end{itemize}
 
 \subsection{Future Improvements}
 
-\subsubsection{Algorithm Enhancements}
-
-\begin{enumerate}
-    \item \textbf{GPU Acceleration for MPPI:} Implementing CUDA-based trajectory rollouts could dramatically reduce MPPI planning time, potentially making it competitive with or faster than DWB.
-    
-    \item \textbf{Learned Cost Functions:} Incorporating neural network-based cost functions for MPPI could improve performance in complex scenarios.
-    
-    \item \textbf{Adaptive Parameter Tuning:} Implementing online parameter adaptation based on environment complexity could optimize performance dynamically.
-\end{enumerate}
-
-\subsubsection{Evaluation Extensions}
-
-\begin{enumerate}
-    \item \textbf{More Complex Environments:} Testing in narrow passages, highly dynamic scenarios, and multi-floor environments.
-    
-    \item \textbf{Multi-Robot Scenarios:} Evaluating algorithm performance with multiple robots navigating simultaneously.
-    
-    \item \textbf{Real Hardware Validation:} Deploying on physical robots to validate simulation-based conclusions.
-    
-    \item \textbf{Statistical Significance:} Running multiple trials with controlled randomization for statistically rigorous comparison.
-\end{enumerate}
-
-\subsubsection{System Improvements}
-
-\begin{enumerate}
-    \item \textbf{Sensor Fusion:} Integrating camera-based obstacle detection with LiDAR for improved perception.
-    
-    \item \textbf{Predictive Obstacle Tracking:} Incorporating velocity estimation for dynamic obstacles to improve avoidance planning.
-    
-    \item \textbf{Behavior Trees Enhancement:} Developing more sophisticated recovery behaviors for challenging navigation scenarios.
-\end{enumerate}
+Key areas for future work include:
+\begin{itemize}
+    \item GPU-accelerated MPPI implementation for fair computational comparison.
+    \item Testing in more complex environments (narrow passages, highly dynamic scenarios).
+    \item Real hardware validation on physical robot platforms.
+    \item Multi-robot navigation scenarios.
+\end{itemize}

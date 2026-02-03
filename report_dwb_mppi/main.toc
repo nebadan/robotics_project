@@ -1,80 +1,35 @@
-\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Background and Motivation}{4}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Local Path Planning Challenges}{4}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Approaches to Local Planning}{4}{subsection.1.3}%
-\contentsline {subsection}{\numberline {1.4}Problem Statement}{5}{subsection.1.4}%
-\contentsline {subsection}{\numberline {1.5}Contributions}{5}{subsection.1.5}%
-\contentsline {subsection}{\numberline {1.6}Report Organization}{5}{subsection.1.6}%
-\contentsline {section}{\numberline {2}Navigation Algorithms}{5}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Dynamic Window Approach (DWB)}{6}{subsection.2.1}%
-\contentsline {subsubsection}{\numberline {2.1.1}Algorithm Overview}{6}{subsubsection.2.1.1}%
-\contentsline {subsubsection}{\numberline {2.1.2}Mathematical Formulation}{6}{subsubsection.2.1.2}%
-\contentsline {subsubsection}{\numberline {2.1.3}Pseudocode}{7}{subsubsection.2.1.3}%
-\contentsline {subsubsection}{\numberline {2.1.4}Key Parameters}{7}{subsubsection.2.1.4}%
-\contentsline {subsection}{\numberline {2.2}Model Predictive Path Integral (MPPI)}{7}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Algorithm Overview}{7}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Mathematical Formulation}{8}{subsubsection.2.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.3}Pseudocode}{8}{subsubsection.2.2.3}%
-\contentsline {subsubsection}{\numberline {2.2.4}Key Parameters}{8}{subsubsection.2.2.4}%
-\contentsline {subsection}{\numberline {2.3}Implementation Details}{9}{subsection.2.3}%
-\contentsline {subsubsection}{\numberline {2.3.1}System Flow Diagram}{9}{subsubsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.2}Comparison of Approaches}{9}{subsubsection.2.3.2}%
-\contentsline {section}{\numberline {3}Design Choices}{10}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Robot Model}{10}{subsection.3.1}%
-\contentsline {subsubsection}{\numberline {3.1.1}Robot Type and Configuration}{10}{subsubsection.3.1.1}%
-\contentsline {subsubsection}{\numberline {3.1.2}Kinematic Model}{10}{subsubsection.3.1.2}%
-\contentsline {subsubsection}{\numberline {3.1.3}Key Assumptions}{11}{subsubsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.2}Sensors}{11}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}LiDAR (Primary Sensor)}{11}{subsubsection.3.2.1}%
-\contentsline {subsubsection}{\numberline {3.2.2}Wheel Odometry}{12}{subsubsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.3}ROS 2 Architecture}{12}{subsection.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.1}Overall System Architecture}{12}{subsubsection.3.3.1}%
-\contentsline {subsubsection}{\numberline {3.3.2}Node Responsibilities}{13}{subsubsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.3}Communication Structure}{13}{subsubsection.3.3.3}%
-\contentsline {subsubsection}{\numberline {3.3.4}Actions and Services}{13}{subsubsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.4}Design Rationale}{14}{subsection.3.4}%
-\contentsline {subsubsection}{\numberline {3.4.1}Trade-off: Accuracy vs. Computation}{14}{subsubsection.3.4.1}%
-\contentsline {subsubsection}{\numberline {3.4.2}Trade-off: Simplicity vs. Scalability}{14}{subsubsection.3.4.2}%
-\contentsline {subsubsection}{\numberline {3.4.3}Trade-off: Reactivity vs. Stability}{14}{subsubsection.3.4.3}%
-\contentsline {section}{\numberline {4}Performance Analysis}{14}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Evaluation Metrics}{14}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Experimental Setup}{15}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.2.1}Environment}{15}{subsubsection.4.2.1}%
-\contentsline {subsubsection}{\numberline {4.2.2}Trial Configuration}{15}{subsubsection.4.2.2}%
-\contentsline {subsection}{\numberline {4.3}Quantitative Results}{15}{subsection.4.3}%
-\contentsline {subsubsection}{\numberline {4.3.1}Computational Efficiency Analysis}{15}{subsubsection.4.3.1}%
-\contentsline {subsubsection}{\numberline {4.3.2}Navigation Efficiency Analysis}{16}{subsubsection.4.3.2}%
-\contentsline {subsubsection}{\numberline {4.3.3}Motion Smoothness}{16}{subsubsection.4.3.3}%
-\contentsline {subsubsection}{\numberline {4.3.4}Safety Performance}{16}{subsubsection.4.3.4}%
-\contentsline {subsection}{\numberline {4.4}Visualization of Results}{19}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Qualitative Analysis}{19}{subsection.4.5}%
-\contentsline {subsubsection}{\numberline {4.5.1}Robot Behavior in Dynamic Environments}{19}{subsubsection.4.5.1}%
-\contentsline {subsubsection}{\numberline {4.5.2}Path Smoothness Observations}{19}{subsubsection.4.5.2}%
-\contentsline {subsubsection}{\numberline {4.5.3}Recovery Behavior}{20}{subsubsection.4.5.3}%
-\contentsline {subsection}{\numberline {4.6}Discussion}{20}{subsection.4.6}%
-\contentsline {subsubsection}{\numberline {4.6.1}Interpretation of Results}{20}{subsubsection.4.6.1}%
-\contentsline {subsubsection}{\numberline {4.6.2}When to Choose DWB}{20}{subsubsection.4.6.2}%
-\contentsline {subsubsection}{\numberline {4.6.3}When to Choose MPPI}{20}{subsubsection.4.6.3}%
-\contentsline {subsubsection}{\numberline {4.6.4}Limitations of This Study}{21}{subsubsection.4.6.4}%
-\contentsline {subsubsection}{\numberline {4.6.5}Summary Rating}{21}{subsubsection.4.6.5}%
-\contentsline {section}{\numberline {5}Challenges and Lessons Learned}{21}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Technical Challenges}{21}{subsection.5.1}%
-\contentsline {subsubsection}{\numberline {5.1.1}Algorithm Integration}{21}{subsubsection.5.1.1}%
-\contentsline {subsubsection}{\numberline {5.1.2}TEB Algorithm Unavailability}{22}{subsubsection.5.1.2}%
-\contentsline {subsubsection}{\numberline {5.1.3}Map Synchronization}{22}{subsubsection.5.1.3}%
-\contentsline {subsubsection}{\numberline {5.1.4}Metrics Logging Reliability}{22}{subsubsection.5.1.4}%
-\contentsline {subsubsection}{\numberline {5.1.5}CPU Sampling Dependencies}{22}{subsubsection.5.1.5}%
-\contentsline {subsection}{\numberline {5.2}Lessons Learned}{22}{subsection.5.2}%
-\contentsline {subsubsection}{\numberline {5.2.1}Algorithm Selection}{22}{subsubsection.5.2.1}%
-\contentsline {subsubsection}{\numberline {5.2.2}System Design}{23}{subsubsection.5.2.2}%
-\contentsline {subsubsection}{\numberline {5.2.3}Evaluation Methodology}{23}{subsubsection.5.2.3}%
-\contentsline {subsection}{\numberline {5.3}Future Improvements}{23}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.3.1}Algorithm Enhancements}{23}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.3.2}Evaluation Extensions}{23}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.3.3}System Improvements}{24}{subsubsection.5.3.3}%
-\contentsline {section}{\numberline {6}Conclusion}{24}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Summary of Findings}{24}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Algorithm Recommendations}{24}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Contributions}{25}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Future Work}{25}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}Closing Remarks}{25}{subsection.6.5}%
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problem Statement}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Navigation Algorithms}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Dynamic Window Approach (DWB)}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Model Predictive Path Integral (MPPI)}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Algorithm Comparison}{4}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Design Choices}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Robot Model}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Sensor Configuration}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}ROS 2 Architecture}{5}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Design Rationale and Trade-offs}{6}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Accuracy vs. Computation}{6}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Reactivity vs. Stability}{6}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Simplicity vs. Flexibility}{6}{subsubsection.3.4.3}%
+\contentsline {section}{\numberline {4}Performance Analysis}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Evaluation Metrics}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Experimental Setup}{7}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Quantitative Results}{7}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Computational Efficiency}{7}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Navigation Efficiency}{8}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Safety Performance}{8}{subsubsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.4}Visualization of Results}{8}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Qualitative Analysis}{10}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Discussion}{10}{subsection.4.6}%
+\contentsline {subsubsection}{\numberline {4.6.1}Interpretation of Results}{10}{subsubsection.4.6.1}%
+\contentsline {subsubsection}{\numberline {4.6.2}When to Choose Each Algorithm}{11}{subsubsection.4.6.2}%
+\contentsline {subsubsection}{\numberline {4.6.3}Summary Rating}{11}{subsubsection.4.6.3}%
+\contentsline {section}{\numberline {5}Challenges and Lessons Learned}{11}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Technical Challenges}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Lessons Learned}{12}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Future Improvements}{12}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Conclusion}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Summary of Findings}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Recommendations}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Closing Remarks}{13}{subsection.6.3}%

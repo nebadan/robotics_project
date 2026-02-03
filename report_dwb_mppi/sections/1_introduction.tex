@@ -1,68 +1,14 @@
 \section{Introduction}
 \label{sec:introduction}
 
-\subsection{Background and Motivation}
-
-Autonomous mobile robot navigation in dynamic environments remains one of the most challenging problems in robotics research \cite{thrun2005probabilistic}. Unlike static environments where obstacles have fixed positions, dynamic environments contain moving entities such as pedestrians, vehicles, or other robots that require the navigation system to continuously adapt its planned trajectory \cite{li2024iadwa}.
-
-The navigation problem in dynamic environments can be decomposed into two primary components: \textbf{global path planning} and \textbf{local path planning}. Global planners compute an initial path from the robot's current position to the goal, typically using algorithms such as A*, Dijkstra, or their variants. Local planners, also known as trajectory controllers, are responsible for following this global path while reactively avoiding obstacles that may appear or move in the robot's vicinity.
-
-\subsection{Local Path Planning Challenges}
-
-Local path planning in dynamic environments presents several key challenges:
-
-\begin{enumerate}
-    \item \textbf{Real-time Computation:} The planner must generate velocity commands at high frequencies (typically 5-20 Hz) to ensure smooth and responsive robot motion.
-    
-    \item \textbf{Kinematic and Dynamic Constraints:} Generated trajectories must respect the robot's physical limitations, including maximum velocities and accelerations.
-    
-    \item \textbf{Obstacle Avoidance:} The planner must maintain safe distances from both static and dynamic obstacles while progressing toward the goal.
-    
-    \item \textbf{Path Smoothness:} Abrupt changes in velocity or direction can cause mechanical wear, uncomfortable passenger experiences in service robots, and potentially dangerous oscillations.
-    
-    \item \textbf{Goal Achievement:} Despite reactive obstacle avoidance, the robot must ultimately reach its designated goal position.
-\end{enumerate}
-
-\subsection{Approaches to Local Planning}
-
-Several families of algorithms have been developed to address local path planning:
-
-\begin{itemize}
-    \item \textbf{Potential Field Methods:} These methods model obstacles as repulsive forces and goals as attractive forces, guiding the robot through the gradient of the resulting potential field \cite{quinlan1993elastic}.
-    
-    \item \textbf{Sampling-Based Methods:} These approaches sample multiple possible trajectories and select the optimal one according to a cost function. The Dynamic Window Approach (DWA) is a prominent example \cite{fox1997dwa}.
-    
-    \item \textbf{Optimization-Based Methods:} Model Predictive Control (MPC) variants formulate trajectory generation as an optimization problem, solving for optimal control inputs over a prediction horizon \cite{williams2017mppi}.
-\end{itemize}
-
 \subsection{Problem Statement}
 
-This project focuses on evaluating and comparing two state-of-the-art local path planning algorithms within the Nav2 navigation framework for ROS 2 \cite{nav2docs}:
+This project focuses on evaluating and comparing two local path planning algorithms within the Nav2 navigation framework for ROS 2 \cite{nav2docs}:
 
 \begin{enumerate}
-    \item \textbf{Dynamic Window Approach (DWB):} A sampling-based local planner that searches for admissible velocities within a dynamic window constrained by the robot's kinematics \cite{fox1997dwa}.
+    \item \textbf{Dynamic Window Approach (DWB):} A sampling-based local planner that searches for admissible velocities within a dynamic window constrained by the robot's kinematics.
     
-    \item \textbf{Model Predictive Path Integral (MPPI):} A sampling-based optimal control algorithm that uses stochastic trajectory rollouts to find control sequences that minimize expected cost \cite{williams2017mppi, dergachev2022mppi}.
+    \item \textbf{Model Predictive Path Integral (MPPI):} A sampling-based optimal control algorithm that uses stochastic trajectory rollouts to find control sequences that minimize expected cost \cite{williams2017mppi}.
 \end{enumerate}
 
 Both algorithms are tested in a simulated environment with dynamic obstacles to evaluate their suitability for real-world navigation tasks.
-
-\subsection{Contributions}
-
-This report makes the following contributions:
-
-\begin{enumerate}
-    \item A detailed description of the DWB and MPPI algorithms with implementation-specific details for ROS 2 Nav2.
-    
-    \item Comprehensive documentation of the system design, including robot model, sensor configuration, and ROS 2 architecture.
-    
-    \item Quantitative performance comparison using metrics including planning time, path efficiency, motion smoothness, and safety margins.
-    
-    \item Qualitative analysis of robot behavior in dynamic obstacle scenarios.
-    
-    \item Discussion of lessons learned and recommendations for algorithm selection.
-\end{enumerate}
-
-\subsection{Report Organization}
-
-The remainder of this report is organized as follows: Section~\ref{sec:algorithms} presents the theoretical foundations and implementation details of DWB and MPPI. Section~\ref{sec:design} describes the system design choices including robot model, sensors, and ROS 2 architecture. Section~\ref{sec:performance} presents the experimental evaluation and performance analysis. Section~\ref{sec:challenges} discusses challenges encountered and lessons learned. Finally, Section~\ref{sec:conclusion} concludes the report with summary findings and recommendations.

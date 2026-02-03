@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.2)  2 FEB 2026 16:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.2.2)  4 FEB 2026 01:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -750,47 +750,62 @@ File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 zlibraryfit.code.tex
 File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 29.
+(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2023/10/27 v2.16 Sectioning titles
+\ttl@box=\box88
+\beforetitleunit=\skip56
+\aftertitleunit=\skip57
+\ttl@plus=\dimen297
+\ttl@minus=\dimen298
+\ttl@toksa=\toks41
+\titlewidth=\dimen299
+\titlewidthlast=\dimen300
+\titlewidthfirst=\dimen301
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 35.
 
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count327
-\l__pdf_internal_box=\box88
+\l__pdf_internal_box=\box89
 )
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
  (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count328
-\scratchdimen=\dimen297
-\scratchbox=\box89
+\scratchdimen=\dimen302
+\scratchbox=\box90
 \nofMPsegments=\count329
 \nofMParguments=\count330
-\everyMPshowfont=\toks41
+\everyMPshowfont=\toks42
 \MPscratchCnt=\count331
-\MPscratchDim=\dimen298
+\MPscratchDim=\dimen303
 \MPnumerator=\count332
 \makeMPintoPDFobject=\count333
-\everyMPtoPDFconversion=\toks42
+\everyMPtoPDFconversion=\toks43
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -801,7 +816,7 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 \c@lstlisting=\count334
-Package hyperref Info: Link coloring ON on input line 48.
+Package hyperref Info: Link coloring ON on input line 47.
 
 (./main.out) (./main.out)
 \@outlinefile=\write4
@@ -844,120 +859,93 @@ Package hyperref Info: Link coloring ON on input line 48.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 51.
-
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+(./main.toc
+LaTeX Font Info:    Trying to load font information for U+msa on input line 2.
+ (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 51.
-
+LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) (./main.toc [1
+) [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2])
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
- [3]
-(./sections/1_introduction.tex [4]) (./sections/2_algorithms.tex [5] [6]
-LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 8
-2.
+ [2] (./sections/1_introduction.tex)
+(./sections/2_algorithms.tex
+LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 2
+1.
 
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-) [7] [8])
-(./sections/3_design_choices.tex [9] [10] [11] [12] [13]
-Overfull \hbox (1.32222pt too wide) in paragraph at lines 247--248
-\T1/cmr/bx/n/12 DWB Crit-ics: \T1/cmr/m/n/12 We use seven crit-ics (PathAlign, 
-GoalAlign, PathDist, GoalD-ist, BaseOb-
- []
-
-) (./sections/4_performance_analysis.tex [14] [15]
-<figures/metrics_comparison.pdf, id=573, 860.36917pt x 429.11504pt>
+) [3])
+(./sections/3_design_choices.tex [4] [5])
+(./sections/4_performance_analysis.tex [6] [7]
+<figures/metrics_comparison.pdf, id=247, 860.36917pt x 429.11504pt>
 File: figures/metrics_comparison.pdf Graphic file (type pdf)
 <use figures/metrics_comparison.pdf>
-Package pdftex.def Info: figures/metrics_comparison.pdf  used on input line 118
-.
-(pdftex.def)             Requested size: 452.9679pt x 225.92389pt.
-<figures/velocity_profiles.pdf, id=574, 715.57904pt x 427.5147pt>
-File: figures/velocity_profiles.pdf Graphic file (type pdf)
-<use figures/velocity_profiles.pdf>
-Package pdftex.def Info: figures/velocity_profiles.pdf  used on input line 125.
+Package pdftex.def Info: figures/metrics_comparison.pdf  used on input line 73.
 
-(pdftex.def)             Requested size: 452.9679pt x 270.62077pt.
-<figures/angular_velocity.pdf, id=575, 725.21501pt x 427.5147pt>
-File: figures/angular_velocity.pdf Graphic file (type pdf)
-<use figures/angular_velocity.pdf>
-Package pdftex.def Info: figures/angular_velocity.pdf  used on input line 132.
-(pdftex.def)             Requested size: 452.9679pt x 267.03293pt.
-<figures/trajectory_comparison.pdf, id=576, 570.98819pt x 539.0056pt>
+(pdftex.def)             Requested size: 452.9679pt x 225.92389pt.
+<figures/trajectory_comparison.pdf, id=248, 570.98819pt x 539.0056pt>
 File: figures/trajectory_comparison.pdf Graphic file (type pdf)
 <use figures/trajectory_comparison.pdf>
 Package pdftex.def Info: figures/trajectory_comparison.pdf  used on input line 
-139.
+80.
 (pdftex.def)             Requested size: 362.37569pt x 342.0838pt.
-<figures/obstacle_distance.pdf, id=577, 715.5pt x 282.9747pt>
-File: figures/obstacle_distance.pdf Graphic file (type pdf)
-<use figures/obstacle_distance.pdf>
-Package pdftex.def Info: figures/obstacle_distance.pdf  used on input line 146.
-
-(pdftex.def)             Requested size: 452.9679pt x 179.15152pt.
- [16] [17 <./figures/metrics_comparison.pdf> <./figures/velocity_profiles.pdf>]
- [18 <./figures/angular_velocity.pdf> <./figures/trajectory_comparison.pdf>]
-Overfull \hbox (1.44312pt too wide) in paragraph at lines 177--178
-[]\T1/cmr/m/n/12 MPPI shows higher-frequency ve-loc-ity vari-a-tions, par-tic-u
--larly dur-ing ob-sta-cle avoid-
+<figures/velocity_profiles.pdf, id=249, 715.57904pt x 427.5147pt>
+File: figures/velocity_profiles.pdf Graphic file (type pdf)
+<use figures/velocity_profiles.pdf>
+Package pdftex.def Info: figures/velocity_profiles.pdf  used on input line 87.
+(pdftex.def)             Requested size: 362.37569pt x 216.49661pt.
+<figures/angular_velocity.pdf, id=250, 725.21501pt x 427.5147pt>
+File: figures/angular_velocity.pdf Graphic file (type pdf)
+<use figures/angular_velocity.pdf>
+Package pdftex.def Info: figures/angular_velocity.pdf  used on input line 94.
+(pdftex.def)             Requested size: 362.37569pt x 213.62634pt.
+ [8 <./figures/metrics_comparison.pdf>] [9 <./figures/trajectory_comparison.pdf
+> <./figures/velocity_profiles.pdf>] [10 <./figures/angular_velocity.pdf>]) (./
+sections/5_challenges.tex
+[11]) (./sections/6_conclusion.tex [12]
+Overfull \hbox (0.94464pt too wide) in paragraph at lines 13--14
+[]\T1/cmr/bx/n/12 Safety Per-for-mance: \T1/cmr/m/n/12 Both al-go-rithms main-t
+ained equiv-a-lent safety mar-gins ( 0.12
  []
 
-[19 <./figures/obstacle_distance.pdf>] [20]) (./sections/5_challenges.tex
-(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2023/02/27 1.9 listings language file
-) [21] [22]
-[23]) (./sections/6_conclusion.tex [24]) (./main.bbl [25]) [26] (./main.aux)
+) (./main.bbl [13]) [14] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: B5EAE5480345B873E7754F5118C3FFDA;13585.
+(rerunfilecheck)             Checksum: 3CCC223F101033635196EA94F71E709B;5729.
  ) 
 Here is how much of TeX's memory you used:
- 27184 strings out of 476182
- 516071 string characters out of 5795596
- 1963975 words of memory out of 5000000
- 48505 multiletter control sequences out of 15000+600000
- 580523 words of font info for 96 fonts, out of 8000000 for 9000
+ 26611 strings out of 476182
+ 508638 string characters out of 5795596
+ 1939975 words of memory out of 5000000
+ 48087 multiletter control sequences out of 15000+600000
+ 567131 words of font info for 61 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 84i,16n,87p,900b,1355s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,9n,87p,583b,562s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1200.6
-00pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt109
-5.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm
-1000.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
-ctt1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/e
-c/tcrm1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappe
-n/ec/ecbx1440.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jkna
-ppen/ec/ecrm1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/j
-knappen/ec/ecbx1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfou
-r/jknappen/ec/ecbx1728.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/lj
-four/jknappen/ec/ecrm1095.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk
-/ljfour/jknappen/ec/ecbx1095.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts
-/pk/ljfour/jknappen/ec/ecrm1440.600pk> </home/yonas-t/.texlive2023/texmf-var/fo
-nts/pk/ljfour/jknappen/ec/ecrm2074.600pk></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
-ublic/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
-ts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
-mmib10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.
-pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (26 pages, 593886 bytes).
+00pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm120
+0.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt
+1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/e
+crm1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/e
+c/ecbx1200.600pk> </home/yonas-t/.texlive2023/texmf-var/fonts/pk/ljfour/jknappe
+n/ec/ecbx1440.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+
+Output written on main.pdf (14 pages, 402113 bytes).
 PDF statistics:
- 1560 PDF objects out of 1728 (max. 8388607)
- 794 compressed objects within 8 object streams
- 220 named destinations out of 1000 (max. 500000)
- 678 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 813 PDF objects out of 1000 (max. 8388607)
+ 345 compressed objects within 4 object streams
+ 78 named destinations out of 1000 (max. 500000)
+ 313 words of extra memory for PDF output out of 10000 (max. 10000000)
 
