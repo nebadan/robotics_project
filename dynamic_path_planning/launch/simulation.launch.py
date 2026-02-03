@@ -109,6 +109,8 @@ def generate_launch_description():
             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
             # Odometry from diff_drive plugin
             '/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
+            # Ground truth pose from Pose Publisher plugin
+            '/model/diff_drive_robot/pose@geometry_msgs/msg/Pose[gz.msgs.Pose',
             # Lidar scan
             '/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan',
             # Camera image
@@ -132,9 +134,9 @@ def generate_launch_description():
     )
 
     # Static transform publisher for map -> odom
-    # DiffDrive publishes odometry RELATIVE to spawn position (starts at 0,0).
-    # Robot spawns at (-6, 6) in Gazebo world, so to place it correctly on the map,
-    # the map->odom transform must offset by the spawn position.
+    # This provides the map frame for RViz visualization.
+    # Robot spawns at (-6, 6) in Gazebo, odom starts at (0, 0) relative to spawn.
+    # AMCL tf_broadcast is disabled to avoid conflicts.
     static_tf_map_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
