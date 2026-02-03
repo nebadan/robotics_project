@@ -132,9 +132,9 @@ def generate_launch_description():
     )
 
     # Static transform publisher for map -> odom
-    # The transform places the odom frame at the robot's spawn position in the map
-    # Robot spawns at (-6, 6) in world/map coordinates, odom starts at (0,0) relative to robot
-    # So map->odom transform is the spawn position: (-6, 6, 0)
+    # DiffDrive publishes odometry RELATIVE to spawn position (starts at 0,0).
+    # Robot spawns at (-6, 6) in Gazebo world, so to place it correctly on the map,
+    # the map->odom transform must offset by the spawn position.
     static_tf_map_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',

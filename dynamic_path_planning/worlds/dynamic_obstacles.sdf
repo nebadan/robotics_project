@@ -274,29 +274,6 @@
       </script>
     </actor>
 
-    <!-- Pedestrian 3 - Diagonal Fast Walker -->
-    <actor name="pedestrian_3">
-      <pose>-5 1 0 0 0 0.785</pose>
-      <skin>
-        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
-        <scale>1.0</scale>
-      </skin>
-      <animation name="walk">
-        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
-        <interpolate_x>true</interpolate_x>
-      </animation>
-      <script>
-        <loop>true</loop>
-        <delay_start>5.0</delay_start>
-        <auto_start>true</auto_start>
-        <trajectory id="2" type="walk">
-          <waypoint><time>0</time><pose>-5 -5 0 0 0 0.785</pose></waypoint>
-          <waypoint><time>6</time><pose>0 0 0 0 0 0.785</pose></waypoint>
-          <waypoint><time>12</time><pose>-5 -5 0 0 0 -2.356</pose></waypoint>
-        </trajectory>
-      </script>
-    </actor>
-
     <!-- Pedestrian 4 - Patrolling Circle (New - square for simplicity) -->
     <actor name="pedestrian_4">
       <pose>-6 -1 0 0 0 0</pose>
