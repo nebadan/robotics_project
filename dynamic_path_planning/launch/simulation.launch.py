@@ -43,13 +43,13 @@ def generate_launch_description():
 
     declare_x_pose = DeclareLaunchArgument(
         'x_pose',
-        default_value='0.0',
+        default_value='-6.0',
         description='Initial X position of the robot'
     )
 
     declare_y_pose = DeclareLaunchArgument(
         'y_pose',
-        default_value='0.0',
+        default_value='6.0',
         description='Initial Y position of the robot'
     )
 

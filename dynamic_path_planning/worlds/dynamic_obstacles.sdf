@@ -228,9 +228,9 @@
 
     <!-- ====== DYNAMIC OBSTACLES ====== -->
     
-    <!-- Pedestrian 1 - Horizontal Walker (Existing) -->
+    <!-- Pedestrian 1 - Horizontal Walker -->
     <actor name="pedestrian_1">
-      <pose>-6 0 0 0 0 0</pose>
+      <pose>-1.5 1 0 0 0 0</pose>
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
         <scale>1.0</scale>
@@ -251,9 +251,9 @@
       </script>
     </actor>
 
-    <!-- Pedestrian 2 - Vertical Walker (Existing) -->
+    <!-- Pedestrian 2 - Vertical Walker -->
     <actor name="pedestrian_2">
-      <pose>2 -6 0 0 0 1.5708</pose>
+      <pose>2 -5 0 0 0 1.5708</pose>
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
         <scale>1.0</scale>
@@ -274,9 +274,9 @@
       </script>
     </actor>
 
-    <!-- Pedestrian 3 - Diagonal Fast Walker (New) -->
+    <!-- Pedestrian 3 - Diagonal Fast Walker -->
     <actor name="pedestrian_3">
-      <pose>-5 -5 0 0 0 0.785</pose>
+      <pose>-5 1 0 0 0 0.785</pose>
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
         <scale>1.0</scale>
@@ -299,7 +299,7 @@
 
     <!-- Pedestrian 4 - Patrolling Circle (New - square for simplicity) -->
     <actor name="pedestrian_4">
-      <pose>5 -5 0 0 0 0</pose>
+      <pose>-6 -1 0 0 0 0</pose>
       <skin>
         <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
         <scale>1.0</scale>
