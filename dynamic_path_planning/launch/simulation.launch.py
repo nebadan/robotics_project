@@ -132,12 +132,14 @@ def generate_launch_description():
     )
 
     # Static transform publisher for map -> odom
-    # With robot spawning at (0,0), map and odom frames are aligned
+    # The transform places the odom frame at the robot's spawn position in the map
+    # Robot spawns at (-6, 6) in world/map coordinates, odom starts at (0,0) relative to robot
+    # So map->odom transform is the spawn position: (-6, 6, 0)
     static_tf_map_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
         name='static_tf_map_odom',
-        arguments=['0', '0', '0', '0', '0', '0', 'map', 'odom'],
+        arguments=['-6', '6', '0', '0', '0', '0', 'map', 'odom'],
         parameters=[{'use_sim_time': use_sim_time}]
     )
 
