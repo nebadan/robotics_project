@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Enhanced Metrics Logger for MPPI vs TEB Comparison
 Logs: planning_time_ms, distance_to_pedestrian_min, total_path_length, angular_jitter_rad

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Main simulation launch file for dynamic path planning project."""
 
 import os
@@ -136,7 +135,6 @@ def generate_launch_description():
     # Static transform publisher for map -> odom
     # This provides the map frame for RViz visualization.
     # Robot spawns at (-6, 6) in Gazebo, odom starts at (0, 0) relative to spawn.
-    # AMCL tf_broadcast is disabled to avoid conflicts.
     static_tf_map_odom = Node(
         package='tf2_ros',
         executable='static_transform_publisher',

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Generate a static map (PGM) that matches the Gazebo world for Nav2.
 This script creates a map with walls and static obstacles matching dynamic_obstacles.sdf

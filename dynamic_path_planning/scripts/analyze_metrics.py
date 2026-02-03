@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Enhanced Metrics Analyzer for MPPI vs TEB Comparison
 Generates comparison report and visualizations

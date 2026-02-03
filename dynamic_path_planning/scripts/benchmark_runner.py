@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Benchmark Runner for MPPI vs TEB Comparison
 Runs 5 trials for each planner and logs results to CSV

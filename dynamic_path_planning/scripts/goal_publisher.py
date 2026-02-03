@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Goal publisher node for testing navigation."""
 
 import rclpy

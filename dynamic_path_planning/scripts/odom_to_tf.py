@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Node to convert ground truth pose to TF transforms.
 
 Uses Gazebo's Pose Publisher plugin for ground truth position,

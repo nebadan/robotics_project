@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Navigation launch file for Nav2 stack with algorithm selection (MPPI or TEB)."""
-
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
